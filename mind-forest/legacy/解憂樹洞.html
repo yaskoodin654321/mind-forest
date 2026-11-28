@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="解憂樹洞 —— 面向中學生的 CBT 思維梳理與師生共感橋樑（華為 ICT 大賽 AI 創新賽道演示原型）" />
+<title>解憂樹洞｜青少年 CBT 思維梳理與共感橋樑</title>
+<style>
+/* ============ SECTION: tokens ============ */
+:root{
+  --bg:#F5F2EB; --paper:#FCFBF7; --stone:#EFECE4; --line:#E5E0D5; --frame:#DDD6C8;
+  --ink:#222823; --sub:#545D55; --mute:#8A9189;
+  --pine:#3A5445; --pine-d:#2B4034; --pine-m:#E8EFEA; --pine-l:#C5D5CA;
+  --clay:#B86B4B; --clay-p:#F6EAE4; --clay-l:#E5C6B8;
+  --crimson:#9E3B33; --crimson-p:#F8EEEC; --crimson-l:#E4C3BF;
+  --gold:#B98A2F; --gold-p:#F7F0E0;
+  --hair:rgba(44,51,45,.11);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","SimSun",Georgia,serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,-apple-system,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --shadow-f:0 14px 36px -12px rgba(34,40,35,.16);
+  --shadow-s:0 4px 18px -6px rgba(34,40,35,.07);
+}
+/* ============ SECTION: base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:14px;line-height:1.7;letter-spacing:.015em;-webkit-tap-highlight-color:transparent;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+::selection{background:var(--pine-m);color:var(--ink)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(58,84,69,.22);border-radius:99px}
+button{font-family:inherit;letter-spacing:inherit}
+img,svg,canvas{max-width:100%}
+.serif{font-family:var(--serif)} .mono{font-family:var(--mono)}
+.muted{color:var(--mute)} .sub{color:var(--sub)}
+.pine-t{color:var(--pine)} .clay-t{color:var(--clay)} .crimson-t{color:var(--crimson)}
+.xs{font-size:11px}.sm{font-size:12px}.base{font-size:14px}.md{font-size:15px}
+.lg{font-size:18px}.xl{font-size:22px}.xxl{font-size:28px}
+.semi{font-weight:600}.medium{font-weight:500}
+.upper{text-transform:uppercase}.wide{letter-spacing:.14em}
+.hidden{display:none!important}
+.min0{min-width:0}.grow{flex:1 1 auto;min-width:0}.shrink0{flex-shrink:0}
+.row{display:flex;align-items:center;gap:10px;min-width:0}
+.row-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.center{text-align:center}.right{text-align:right}
+.mt-xs{margin-top:6px}.mt-sm{margin-top:12px}.mt-md{margin-top:20px}.mt-lg{margin-top:32px}
+.mb-sm{margin-bottom:12px}.mb-md{margin-bottom:20px}
+.hair-b{border-bottom:1px solid var(--hair)}.hair-t{border-top:1px solid var(--hair)}
+.dash-t{border-top:1px dashed rgba(44,51,45,.22)}
+.wrap-s{max-width:540px;margin:0 auto;width:100%;padding:0 18px}
+.wrap-c{max-width:920px;margin:0 auto;width:100%;padding:0 18px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reveal{animation:rise .45s var(--ease) both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+/* ============ SECTION: ambient ============ */
+.forest{position:fixed;left:0;right:0;bottom:0;height:min(46vh,340px);z-index:0;pointer-events:none;opacity:.5}
+.forest svg{width:100%;height:100%;display:block}
+.glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(60px)}
+.glow-a{top:-120px;right:-80px;width:340px;height:340px;background:radial-gradient(circle,rgba(232,239,234,.9),transparent 70%)}
+.glow-b{bottom:8vh;left:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(246,234,228,.8),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.leaf{position:fixed;top:-4vh;z-index:1;pointer-events:none;color:var(--pine);opacity:0;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.34}
+  50%{transform:translate3d(4vw,48vh,0) rotate(140deg)}
+  92%{opacity:.3}
+  100%{transform:translate3d(-2vw,104vh,0) rotate(300deg);opacity:0}
+}
+/* ============ SECTION: gate ============ */
+#view-gate{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:34px 0 22px}
+.gate-inner{max-width:460px;width:100%;margin:0 auto;padding:0 20px}
+.brandline{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.hero-art{width:150px;height:96px;color:rgba(58,84,69,.4);margin:0 0 10px -6px;display:block}
+.hero h1{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:.06em;margin:0;line-height:1.3}
+.hero p{font-family:var(--serif);font-size:15px;color:var(--sub);margin:10px 0 0;line-height:1.8}
+.role-tabs{display:flex;gap:30px;border-bottom:1px solid var(--hair);margin:26px 0 22px}
+.role-tab{background:none;border:none;padding:0 0 12px;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .25s}
+.role-tab.on{color:var(--ink);font-weight:500;border-bottom-color:var(--pine)}
+.gate-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.gate-note{font-size:11px;color:var(--mute);line-height:1.8;margin:10px 0 0}
+.demo-zone{margin-top:30px;padding-top:20px;border-top:1px dashed rgba(34,40,35,.18)}
+.demo-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.demo-btn{flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-size:12px;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s}
+.demo-btn:hover{background:var(--pine-m);border-color:var(--pine-l)}
+.demo-btn.c:hover{background:var(--clay-p);border-color:var(--clay-l)}
+.gate-foot{max-width:440px;margin:34px auto 0;padding:0 20px;text-align:center}
+.gate-foot p{font-size:11px;color:var(--mute);line-height:1.8;margin:0}
+.adv-toggle{background:none;border:none;color:var(--pine);font-size:12px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pine-l)}
+/* ============ SECTION: forms ============ */
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-size:12px;color:var(--sub)}
+.input,.textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(44,51,45,.24);border-radius:0;padding:10px 2px;font-size:16px;color:var(--ink);font-family:inherit;transition:border-color .25s}
+.input:focus,.textarea:focus{outline:none;border-bottom-color:var(--pine)}
+.input::placeholder,.textarea::placeholder{color:rgba(138,145,137,.8);font-size:13px}
+.input.mono{font-family:var(--mono);letter-spacing:.12em}
+.textarea{resize:none;line-height:1.85;border:none;background:transparent;padding:4px 0}
+.paper-input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;color:var(--ink);font-family:inherit;line-height:1.8;resize:none;transition:border-color .25s,background .25s}
+.paper-input:focus{outline:none;border-color:var(--pine);background:var(--paper)}
+.paper-input::placeholder{color:rgba(138,145,137,.8);font-size:13px}
+/* ============ SECTION: buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:12px;font-size:14px;font-weight:500;letter-spacing:.06em;padding:14px 20px;transition:background .25s var(--ease),transform .15s var(--ease),box-shadow .25s;min-height:44px}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:linear-gradient(180deg,#41604E,#33493C);color:var(--paper);box-shadow:0 6px 16px -6px rgba(43,64,52,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover{background:linear-gradient(180deg,#3A5445,#2B4034)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--pine-d)}
+.btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:12px;padding:12px 16px}
+.btn-ghost:hover{background:var(--pine-m);border-color:var(--pine-l)}
+.btn-block{width:100%}
+.btn-sm{padding:9px 14px;font-size:12px;border-radius:10px;min-height:38px}
+.btn-link{background:none;border:none;color:var(--mute);font-size:12px;cursor:pointer;padding:8px;transition:color .2s}
+.btn-link:hover{color:var(--ink)}
+.btn-danger{background:none;border:none;color:var(--crimson);font-size:11px;cursor:pointer;padding:8px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
+.btn-danger:hover{background:var(--crimson-p)}
+.btn-danger.armed{background:var(--crimson);color:var(--paper);font-weight:500}
+/* ============ SECTION: shell ============ */
+#view-app{position:relative;z-index:2;flex:1;display:flex;flex-direction:column}
+.app-header{position:sticky;top:0;z-index:40;background:rgba(245,242,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.app-header .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:max-width .3s}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.brand svg{width:17px;height:17px;color:var(--pine)}
+.brand span{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.1em}
+.vline{width:1px;height:14px;background:rgba(34,40,35,.16);flex-shrink:0}
+.user-tag{font-family:var(--mono);font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--mute);font-size:11px;cursor:pointer;padding:8px 8px;border-radius:8px;transition:color .2s,background .2s}
+.icon-btn:hover{color:var(--ink);background:rgba(58,84,69,.07)}
+.icon-btn svg{width:16px;height:16px}
+.dot{width:6px;height:6px;border-radius:99px;background:var(--pine);display:inline-block}
+.dot.api{background:var(--clay)}
+main{flex:1;width:100%;position:relative;z-index:2}
+#view-student{padding-top:24px;padding-bottom:110px}
+#view-counselor{padding-top:26px;padding-bottom:40px}
+/* ============ SECTION: nav ============ */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(252,251,247,.96);backdrop-filter:blur(10px);border-top:1px solid var(--hair)}
+.bottom-nav .grid{max-width:540px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr}
+.nav-btn{position:relative;background:none;border:none;border-top:2px solid transparent;margin-top:-1px;padding:12px 4px 13px;font-size:12px;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .2s}
+.nav-btn svg{width:18px;height:18px}
+.nav-btn.on{color:var(--pine);font-weight:500;border-top-color:var(--pine)}
+.nav-badge{position:absolute;top:8px;right:calc(50% - 22px);width:7px;height:7px;border-radius:99px;background:var(--clay)}
+/* ============ SECTION: panels ============ */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.panel-flat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pane-title{font-family:var(--serif);font-size:24px;font-weight:600;margin:4px 0 0;line-height:1.4}
+.pane-sub{font-size:12px;color:var(--sub);line-height:1.8;margin:8px 0 0}
+/* ============ SECTION: tension ruler ============ */
+.ruler-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ruler-val{display:flex;align-items:baseline;gap:8px}
+.ruler-num{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+.ruler-wrap{position:relative;padding:12px 0 4px}
+.ruler-ticks{position:absolute;left:9px;right:9px;top:17px;height:8px;display:flex;justify-content:space-between;pointer-events:none}
+.ruler-ticks i{width:1px;height:7px;background:rgba(44,51,45,.22)}
+.ruler-ticks i.mj{height:11px;margin-top:-2px;background:rgba(44,51,45,.36)}
+input[type=range].ruler{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;position:relative;z-index:2;margin:0}
+input[type=range].ruler:focus{outline:none}
+input[type=range].ruler::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--pine-l),var(--clay-l));border-radius:99px}
+input[type=range].ruler::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:99px;background:var(--paper);border:2px solid var(--pine);box-shadow:0 2px 6px rgba(34,40,35,.2);transition:transform .2s,border-color .2s}
+input[type=range].ruler:active::-webkit-slider-thumb{transform:scale(1.15);border-color:var(--clay)}
+input[type=range].ruler::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--pine-l),var(--clay-l))}
+input[type=range].ruler::-moz-range-thumb{width:18px;height:18px;border-radius:99px;background:var(--paper);border:2px solid var(--pine)}
+.ruler-legend{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--mute)}
+/* ============ SECTION: categories ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:480px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+.cat-btn{position:relative;padding:12px 8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:12px;cursor:pointer;text-align:center;transition:all .22s var(--ease);overflow:hidden}
+.cat-btn::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--catc,var(--pine));opacity:0;transition:opacity .22s}
+.cat-btn:hover{border-color:var(--mute)}
+.cat-btn.on{border-color:var(--catc,var(--pine));background:var(--catbg,var(--pine-m));color:var(--catc,var(--pine));font-weight:500}
+.cat-btn.on::before{opacity:1}
+.cat-acad{--catc:#3A5445;--catbg:#E8EFEA}
+.cat-soc{--catc:#B86B4B;--catbg:#F6EAE4}
+.cat-fam{--catc:#B98A2F;--catbg:#F7F0E0}
+.cat-self{--catc:#5B6B8C;--catbg:#EAEEF5}
+/* ============ SECTION: journal ============ */
+.demo-thought{display:flex;align-items:baseline;gap:8px;background:none;border:none;text-align:left;font-size:12px;color:var(--sub);cursor:pointer;padding:6px 0;transition:color .2s;width:100%}
+.demo-thought:hover{color:var(--pine)}
+.demo-thought .no{font-family:var(--mono);font-size:10px;color:var(--mute);flex-shrink:0}
+.demo-thought .tx{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.demo-thought:hover .tx{text-decoration-color:var(--pine)}
+.safety-link{background:none;border:none;font-size:11px;color:var(--mute);cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;padding:6px}
+.safety-link:hover{color:var(--crimson)}
+/* ============ SECTION: chat ============ */
+.stepbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step i{display:block;height:2px;width:100%;background:var(--line);transition:background .3s}
+.step span{display:block;font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:6px}
+.step.done i{background:var(--pine-l)}
+.step.done span{color:var(--sub)}
+.step.on i{background:var(--pine)}
+.step.on span{color:var(--pine);font-weight:500}
+.msg-list{display:flex;flex-direction:column;gap:22px;min-height:200px}
+.msg-me{padding-left:34px}
+.msg-me .bubble{background:rgba(239,236,228,.9);border-radius:14px;padding:12px 16px}
+.msg-me .who{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute);display:block;margin-bottom:3px}
+.msg-me p{margin:0;font-size:14px;line-height:1.85;white-space:pre-line}
+.msg-ai{padding-left:14px;border-left:2px solid var(--pine)}
+.msg-ai p{margin:0;font-family:var(--serif);font-size:15px;line-height:1.95;white-space:pre-line}
+.bias-note{display:inline-block;background:rgba(246,234,228,.92);border:1px solid rgba(229,198,184,.85);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12px}
+.bias-note .bt{display:flex;align-items:center;gap:6px;color:var(--clay);font-weight:500}
+.bias-note p{margin:2px 0 0;font-size:11px;color:var(--sub);line-height:1.7;font-family:var(--sans)}
+.typing{display:flex;align-items:center;gap:7px;padding:8px 0 8px 14px;border-left:2px solid rgba(58,84,69,.35);color:var(--mute);font-size:11px}
+.bdot{width:6px;height:6px;border-radius:99px;background:var(--pine);animation:bp 1.5s infinite}
+.bdot:nth-child(2){animation-delay:.25s}.bdot:nth-child(3){animation-delay:.5s}
+@keyframes bp{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.85;transform:scale(1.1)}}
+.quick-area{display:flex;flex-direction:column;gap:8px}
+.quick-row{display:flex;flex-wrap:wrap;gap:6px}
+.quick-chip{background:var(--paper);border:1px solid var(--line);color:var(--sub);font-size:11px;padding:8px 13px;border-radius:99px;cursor:pointer;text-align:left;transition:all .2s;line-height:1.5}
+.quick-chip:hover{background:var(--pine-m);color:var(--pine);border-color:var(--pine-l)}
+.composer{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:flex-end;gap:10px;transition:border-color .25s}
+.composer:focus-within{border-color:var(--pine)}
+.composer textarea{flex:1;min-width:0;border:none;background:transparent;resize:none;font-size:16px;line-height:1.7;color:var(--ink);font-family:inherit;padding:2px}
+.composer textarea:focus{outline:none}
+.send-btn{width:42px;height:42px;border-radius:11px;border:none;background:var(--pine);color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,opacity .2s}
+.send-btn:hover{background:var(--pine-d)}
+.send-btn:disabled{opacity:.4;cursor:default}
+.send-btn svg{width:17px;height:17px}
+.micro-chip{display:block;width:100%;text-align:left;font-size:12px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--sub);cursor:pointer;transition:all .2s;line-height:1.6}
+.micro-chip:hover{border-color:var(--mute)}
+.micro-chip.on{border-color:var(--pine);background:var(--pine-m);color:var(--pine);font-weight:500}
+.delta-line{font-family:var(--mono);font-size:12px}
+/* ============ SECTION: postcard ============ */
+.postcard{position:relative;background:var(--paper);border:1px solid var(--frame);border-radius:14px;padding:24px;box-shadow:var(--shadow-s)}
+.postcard::after{content:'';position:absolute;inset:7px;border:1px solid rgba(58,84,69,.14);border-radius:9px;pointer-events:none}
+.postcard .inner{position:relative;z-index:1}
+.stamp{flex-shrink:0;width:88px;height:88px;border-radius:99px;border:1px dashed rgba(58,84,69,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;transform:rotate(-6deg);user-select:none;background:radial-gradient(circle,rgba(232,239,234,.5),transparent 72%)}
+.stamp .s1{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(58,84,69,.8);text-transform:uppercase}
+.stamp .s2{font-family:var(--mono);font-size:9px;font-weight:500;color:var(--pine);margin:2px 0;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stamp .s3{font-family:var(--mono);font-size:8px;color:var(--mute)}
+@keyframes stampIn{0%{transform:rotate(-6deg) scale(1.7);opacity:0}60%{transform:rotate(-6deg) scale(.94);opacity:1}100%{transform:rotate(-6deg) scale(1)}}
+.stamp.anim{animation:stampIn .55s var(--ease) both}
+.card-field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.card-field textarea{width:100%;background:transparent;border:none;resize:none;font-size:14px;line-height:1.8;color:var(--sub);font-family:inherit;padding:2px 4px;margin-left:-4px;border-radius:6px;transition:background .2s}
+.card-field textarea:focus{outline:none;background:rgba(245,242,235,.8)}
+.card-field.ev{padding-left:14px;border-left:1px solid var(--line)}
+.card-field.ev textarea{color:var(--ink)}
+.card-field.pv{padding-left:14px;border-left:2px solid var(--pine)}
+.card-field.pv label{color:var(--pine)}
+.card-field.pv textarea{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--ink);line-height:1.8}
+.card-field.pv textarea:focus{background:rgba(232,239,234,.5)}
+.micro-check{width:18px;height:18px;border-radius:99px;border:1px solid var(--clay);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:14px;transition:background .2s;padding:0}
+.micro-check.on{background:var(--clay)}
+.micro-check svg{width:10px;height:10px;color:var(--paper)}
+.card-field.ac label{color:var(--clay)}
+.card-field.ac textarea{color:var(--ink)}
+.card-field.ac textarea:focus{background:rgba(246,234,228,.5)}
+.card-hint{font-size:10px;color:var(--mute);text-align:right;margin:8px 0 0}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ============ SECTION: cards archive ============ */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.fpill{font-size:11px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--sub);cursor:pointer;transition:all .2s}
+.fpill.on{background:var(--pine);border-color:var(--pine);color:var(--paper);font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:99px}
+.badge svg{width:11px;height:11px}
+.badge-pine{background:var(--pine-m);color:var(--pine)}
+.badge-mute{background:var(--bg);color:var(--mute)}
+.badge-clay{background:var(--clay-p);color:var(--clay)}
+.reply-block{margin-top:16px;padding-top:16px;border-top:1px dashed var(--clay-l)}
+.reply-text{font-family:var(--serif);font-size:14px;line-height:1.9;white-space:pre-line;margin:8px 0 0}
+.invite-box{background:rgba(246,234,228,.65);border:1px solid rgba(229,198,184,.85);border-radius:10px;padding:12px;font-size:12px;display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+.invite-box svg{width:14px;height:14px;color:var(--clay);flex-shrink:0;margin-top:2px}
+.followup-box{background:rgba(232,239,234,.65);border-radius:10px;padding:12px;font-size:12px;margin-top:10px}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px 24px;text-align:center}
+.empty .ic{width:42px;height:42px;border-radius:99px;background:var(--bg);color:var(--pine);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.empty .ic svg{width:18px;height:18px}
+/* ============ SECTION: switches ============ */
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:4px 0}
+.switch-row .t{font-size:12px;font-weight:500;color:var(--ink)}
+.switch-row .d{font-size:11px;color:var(--mute);margin-top:2px;line-height:1.6}
+.tswitch{width:40px;height:22px;border-radius:99px;background:var(--frame);position:relative;transition:background .26s var(--ease);flex-shrink:0;display:inline-block}
+.tswitch::after{content:'';position:absolute;top:2.5px;left:2.5px;width:17px;height:17px;border-radius:99px;background:var(--paper);box-shadow:0 1px 3px rgba(34,40,35,.25);transition:transform .26s var(--ease)}
+input:checked + .tswitch{background:var(--pine)}
+input:checked + .tswitch::after{transform:translateX(18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:4px}
+.seg-btn{border:none;background:transparent;border-radius:9px;padding:10px 6px;font-size:12px;color:var(--sub);cursor:pointer;transition:all .22s}
+.seg-btn.on{background:var(--paper);color:var(--pine);font-weight:500;box-shadow:var(--shadow-s)}
+.help-chip{font-size:11px;padding:8px 13px;border-radius:99px;border:none;background:var(--bg);color:var(--sub);cursor:pointer;transition:all .2s}
+.help-chip.on{background:var(--pine-m);color:var(--pine);font-weight:500}
+/* ============ SECTION: envelope preview ============ */
+.envelope{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:16px;position:relative;overflow:hidden}
+.envelope .fold{width:100%;height:12px;color:rgba(34,40,35,.12);display:block;margin:-4px 0 8px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:3px 0;align-items:center}
+.kv .k{color:var(--mute);flex-shrink:0}
+.kv .v{text-align:right;min-width:0}
+.masked{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--sub);
+  background-image:repeating-linear-gradient(-45deg,rgba(44,51,45,.04),rgba(44,51,45,.04) 6px,transparent 6px,transparent 12px)}
+/* ============ SECTION: counselor ============ */
+.stat-band{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--hair);padding:12px 0}
+.stat{padding:0 14px;border-right:1px solid var(--hair);min-width:0}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:none}
+.stat .k{font-size:11px;color:var(--mute)}
+.stat .n{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.15;margin-top:4px}
+.desk-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+@media(min-width:900px){.desk-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.ctabs{display:flex;gap:16px;overflow-x:auto;border-bottom:1px solid var(--hair);padding-bottom:8px;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctab{background:none;border:none;border-bottom:1px solid transparent;padding:0 0 6px;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap;transition:color .2s}
+.ctab.on{color:var(--ink);font-weight:500;border-bottom-color:var(--pine)}
+.tpill{font-family:var(--mono);font-size:10px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--sub);cursor:pointer;transition:all .2s}
+.tpill.on{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.letter-list{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.letter-item{display:block;width:100%;text-align:left;background:var(--paper);border:none;border-left:2px solid transparent;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer;transition:background .2s}
+.letter-item:last-child{border-bottom:none}
+.letter-item:hover{background:rgba(245,242,235,.7)}
+.letter-item.on{background:rgba(232,239,234,.5);border-left-color:var(--pine)}
+.letter-item .prev{font-size:12px;color:var(--mute);line-height:1.6;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail-pane{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:420px}
+.trend-box{background:rgba(245,242,235,.8);border:1px solid var(--line);border-radius:13px;padding:16px}
+.trend-box svg{width:100%;height:auto;display:block}
+.legend-dot{width:8px;height:8px;border-radius:99px;display:inline-block}
+.tmpl-link{background:none;border:none;font-size:11px;color:var(--sub);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding:4px 2px}
+.tmpl-link:hover{color:var(--pine)}
+.mask-strip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:12px;color:var(--mute);
+  background-image:repeating-linear-gradient(-45deg,rgba(44,51,45,.03),rgba(44,51,45,.03) 6px,transparent 6px,transparent 12px)}
+.mask-strip svg{width:14px;height:14px;flex-shrink:0}
+details.transcript{background:rgba(245,242,235,.75);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.transcript summary{padding:12px 15px;font-size:12px;font-weight:500;color:var(--pine);cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
+details.transcript summary::-webkit-details-marker{display:none}
+details.transcript .tbody{padding:12px 15px 15px;border-top:1px solid var(--hair);max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.tmsg{font-size:12px;line-height:1.7}
+.tmsg.me{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tmsg.ai{padding-left:12px;border-left:2px solid rgba(58,84,69,.5)}
+.tmsg .who{font-family:var(--mono);font-size:10px;color:var(--mute);display:block;margin-bottom:2px}
+.tmsg p{margin:0;white-space:pre-line}
+.tmsg.ai p{font-family:var(--serif);color:var(--sub)}
+/* ============ SECTION: modals ============ */
+.modal-back{position:fixed;inset:0;z-index:70;background:rgba(34,40,35,.38);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.modal-back{align-items:center;padding:18px}}
+.modal-card{background:var(--paper);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;border:1px solid var(--line);box-shadow:var(--shadow-f);animation:rise .4s var(--ease) both}
+@media(min-width:640px){.modal-card{border-radius:18px}}
+.modal-head{position:sticky;top:0;z-index:2;background:rgba(252,251,247,.96);backdrop-filter:blur(8px);padding:16px 22px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:2px 0 0}
+.modal-body{padding:22px}
+.x-btn{background:none;border:none;color:var(--mute);cursor:pointer;padding:8px;border-radius:8px;display:flex}
+.x-btn:hover{color:var(--ink)}
+.x-btn svg{width:19px;height:19px}
+/* crisis */
+.crisis-back{position:fixed;inset:0;z-index:80;background:rgba(245,242,235,.98);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.crisis-card{max-width:440px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow-f)}
+.crisis-ic{width:42px;height:42px;border-radius:99px;background:var(--crimson-p);color:var(--crimson);display:flex;align-items:center;justify-content:center}
+.crisis-ic svg{width:20px;height:20px}
+.crisis-card h3{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--crimson);margin:14px 0 8px;line-height:1.45}
+.crisis-card .lead{font-size:13px;color:var(--sub);line-height:1.9;margin:0}
+.hotlines{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}
+.hotline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.hotline:last-child{border-bottom:none}
+.hotline .hn{font-size:14px;font-weight:500;color:var(--ink)}
+.hotline .hd{font-size:11px;color:var(--mute);margin-top:2px}
+.hotline .num{font-family:var(--mono);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.hotline .num svg{width:14px;height:14px}
+/* breath */
+.breath-back{position:fixed;inset:0;z-index:75;background:rgba(245,242,235,.97);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center}
+.breath-circle{width:150px;height:150px;border-radius:99px;background:radial-gradient(circle at 35% 30%,#E8EFEA,#C5D5CA 65%,#9FB8A8);box-shadow:0 18px 44px -14px rgba(58,84,69,.4),inset 0 2px 8px rgba(255,255,255,.6);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.72)}40%,60%{transform:scale(1)}}
+.breath-word{font-family:var(--serif);font-size:19px;color:var(--pine);letter-spacing:.2em;min-height:30px}
+.breath-tip{font-size:12px;color:var(--mute);line-height:1.9;max-width:300px}
+/* ============ SECTION: toast ============ */
+#toast-root{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:90;width:min(92%,380px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+@media(min-width:640px){#toast-root{bottom:24px}}
+.toast{pointer-events:auto;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:12px;box-shadow:var(--shadow-f);padding:12px 15px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:rise .35s var(--ease) both;transition:opacity .25s,transform .25s}
+.toast.err{border-left-color:var(--crimson)}
+.toast.info{border-left-color:var(--sub)}
+.toast button{background:none;border:none;color:var(--pine);font-weight:500;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;flex-shrink:0;padding:4px}
+/* ============ SECTION: misc ============ */
+.arch-svg{width:100%;height:auto;display:block}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-btn{padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--paper);text-align:left;cursor:pointer;transition:all .2s}
+.mode-btn.on{border-color:var(--pine);background:rgba(232,239,234,.75)}
+.mode-btn .t{font-size:13px;font-weight:500;color:var(--ink)}
+.mode-btn.on .t{color:var(--pine)}
+.mode-btn .d{font-size:11px;color:var(--mute);margin-top:3px}
+.foot-note{font-size:11px;color:var(--mute);line-height:1.8;text-align:center;margin:0}
+.pin-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold-p);border:1px solid rgba(185,138,47,.35);border-radius:12px;padding:11px 14px;font-size:12px;color:var(--sub)}
+.pin-banner button{flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- SECTION: ambient-layers -->
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<div class="forest" aria-hidden="true">
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" fill="none">
+    <path d="M0 210 Q 180 150 360 195 T 720 185 T 1200 200 V300 H0 Z" fill="#E8EFEA" opacity=".55"/>
+    <path d="M0 250 Q 240 200 480 235 T 960 228 T 1200 245 V300 H0 Z" fill="#DCE7DF" opacity=".6"/>
+    <g fill="#C5D5CA" opacity=".55">
+      <path d="M90 258 l16-46 16 46 z M98 232 l8-26 8 26 z"/>
+      <path d="M150 262 l13-38 13 38 z M156 240 l7-22 7 22 z"/>
+      <path d="M1030 256 l17-50 17 50 z M1039 228 l8-27 8 27 z"/>
+      <path d="M1105 262 l12-36 12 36 z"/>
+      <path d="M560 268 l11-32 11 32 z"/>
+    </g>
+    <g stroke="#9FB8A8" stroke-width="1.4" stroke-linecap="round" opacity=".5">
+      <path d="M240 268 C 262 246, 288 232, 322 220"/>
+      <path d="M270 250 C 266 236, 274 226, 286 224 C 285 236, 279 245, 270 250 Z"/>
+      <path d="M880 266 C 858 246, 836 236, 806 228"/>
+      <path d="M852 250 C 856 236, 848 226, 836 224 C 837 236, 843 245, 852 250 Z"/>
+    </g>
+  </svg>
+</div>
+<div id="leaf-layer" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- SECTION: toast-root -->
+<div id="toast-root" aria-live="polite"></div>
+
+<!-- SECTION: modal-root -->
+<div id="modal-root"></div>
+
+<!-- =========================================================================
+     SECTION: view-gate · 森間入口（匿名優先 · 雙軌角色）
+     ========================================================================= -->
+<section id="view-gate">
+  <div class="gate-inner reveal">
+    <div class="brandline">
+      <span class="mono xs wide muted upper">Mind Forest / V4</span>
+      <button type="button" class="icon-btn" data-act="open-arch">
+        <span class="dot" id="gate-engine-dot"></span>
+        <span class="mono" id="gate-engine-label">演示引擎</span>
+      </button>
+    </div>
+
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 82 C 40 64, 70 44, 128 14"/>
+        <path d="M46 60 C 40 42, 50 26, 68 24 C 67 42, 58 54, 46 60 Z"/>
+        <path d="M72 46 C 80 28, 98 20, 116 21 C 109 38, 92 46, 72 46 Z"/>
+        <path d="M32 70 C 50 67, 64 70, 78 60 C 62 56, 48 60, 32 70 Z"/>
+        <path d="M90 34 C 104 38, 120 36, 136 26" stroke-dasharray="2 3"/>
+        <circle cx="132" cy="18" r="2.4" fill="currentColor" stroke="none" opacity=".55"/>
+      </svg>
+      <h1>解憂樹洞</h1>
+      <p>把雜亂的念頭，拆成看得見的微光。<br/>一間屬於你的林間樹洞，預設完全私密。</p>
+    </div>
+
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab on" id="gate-tab-student" data-act="gate-role" data-role="student">學生入口</button>
+      <button type="button" class="role-tab" id="gate-tab-counselor" data-act="gate-role" data-role="counselor">師長與輔導員</button>
+    </div>
+
+    <!-- 學生：匿名優先 -->
+    <div id="gate-pane-student">
+      <button type="button" class="btn btn-primary btn-block" data-act="anon-enter">
+        <span>以匿名旅人身分直接进入</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+      <p class="gate-note">無需姓名、班級或任何帳號。系統會配發一個樹洞代號，所有紀錄預設只留在你自己的裝置上；之後可隨時補設 PIN 碼或綁定郵箱，跨裝置找回卡片冊。</p>
+
+      <div class="mt-md">
+        <button type="button" class="adv-toggle" data-act="toggle-adv" id="adv-toggle-btn">已有代號／帳號？展開找回入口</button>
+      </div>
+
+      <div id="gate-adv" class="hidden mt-sm col" style="gap:18px">
+        <div class="gate-card">
+          <div class="row between mb-sm">
+            <span class="kicker">樹洞通行證</span>
+            <button type="button" class="icon-btn" data-act="roll-id" title="換一個代號">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>換一個</span>
+            </button>
+          </div>
+          <form data-form="pass" class="col" style="gap:14px">
+            <input class="input mono" id="gate-pass-id" type="text" value="#林間旅人-739" aria-label="樹洞代號" />
+            <input class="input mono" id="gate-pass-pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 碼（示範代號 #739 為 2026；新代號可留空）" aria-label="PIN 碼" />
+            <button type="submit" class="btn btn-ghost btn-block">憑代號進入</button>
+          </form>
+        </div>
+        <div class="gate-card">
+          <div class="row between mb-sm">
+            <span class="kicker">郵箱帳號</span>
+            <button type="button" class="adv-toggle" data-act="toggle-stu-reg" id="stu-reg-toggle">註冊新帳號</button>
+          </div>
+          <form data-form="stu-email" class="col" style="gap:14px">
+            <input class="input" id="gate-stu-email" type="email" placeholder="traveler@example.com" aria-label="電子郵箱" />
+            <input class="input" id="gate-stu-pwd" type="password" placeholder="密碼（至少 6 位）" aria-label="密碼" />
+            <button type="submit" class="btn btn-ghost btn-block" id="stu-email-submit">登入學生端</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 輔導員 -->
+    <div id="gate-pane-counselor" class="hidden">
+      <div class="gate-card" style="border-left:3px solid var(--clay)">
+        <p class="gate-note" style="margin:0 0 14px">角色隔離原則：本入口僅限已認證輔導員使用。看板僅呈現學生透過「雙開關」主動授權的信件，無權閱覽任何私密紀錄。</p>
+        <div class="row between mb-sm">
+          <span class="kicker" id="cns-auth-title">輔導員登入</span>
+          <button type="button" class="adv-toggle" data-act="toggle-cns-reg" id="cns-reg-toggle">首次使用？憑授權碼註冊</button>
+        </div>
+        <form data-form="cns" class="col" style="gap:14px">
+          <input class="input" id="gate-cns-email" type="email" placeholder="counselor@demo.org" aria-label="輔導員郵箱" />
+          <input class="input" id="gate-cns-pwd" type="password" placeholder="登入密碼" aria-label="登入密碼" />
+          <div id="cns-reg-fields" class="hidden col" style="gap:14px">
+            <input class="input" id="gate-cns-name" type="text" placeholder="對外顯示代號（盲評規範不填真名，如：輔導員 B）" aria-label="顯示代號" />
+            <div>
+              <div class="row between" style="margin-bottom:4px">
+                <span class="label">機構授權碼</span>
+                <span class="mono xs clay-t">演示碼：COUNSELOR2026</span>
+              </div>
+              <input class="input mono" id="gate-cns-code" type="text" placeholder="輸入內部機構授權碼" aria-label="機構授權碼" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-dark btn-block" id="cns-submit">驗證並進入共感看板</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="demo-zone">
+      <div class="row between">
+        <span class="xs muted wide">評審快速體驗通道</span>
+        <span class="mono xs muted" id="gate-sync-pill">LOCAL DEMO</span>
+      </div>
+      <div class="demo-row">
+        <button type="button" class="demo-btn" data-act="demo-login" data-role="student">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3A5445" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>學生端演示</span><span class="mono xs muted">#739</span>
+        </button>
+        <button type="button" class="demo-btn c" data-act="demo-login" data-role="counselor">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B86B4B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>輔導員看板演示</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gate-foot">
+    <p>本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p>
+  </footer>
+</section>
+
+<!-- =========================================================================
+     SECTION: view-app · 已認證主應用外殼
+     ========================================================================= -->
+<div id="view-app" class="hidden">
+  <header class="app-header">
+    <div class="bar wrap-s" id="header-bar">
+      <div class="row min0">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>解憂樹洞</span>
+        </div>
+        <span class="vline"></span>
+        <span class="user-tag" id="header-user"></span>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="icon-btn" data-act="open-support" title="即時支援熱線">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="hidden-sm">支援</span>
+        </button>
+        <button type="button" class="icon-btn" data-act="open-arch" title="華為雲 MaaS 架構與引擎設定">
+          <span class="dot" id="header-engine-dot"></span>
+          <span class="mono">MaaS</span>
+        </button>
+        <button type="button" class="icon-btn" data-act="logout" title="登出並切換身分">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION: view-student -->
+    <section id="view-student" class="wrap-s hidden">
+      <div id="student-pin-banner"></div>
+
+      <!-- 子頁：解憂樹洞 -->
+      <div id="pane-room">
+        <!-- 階段 1：書寫入口 -->
+        <div id="stage-entry" class="col" style="gap:24px">
+          <header>
+            <div class="row between">
+              <span class="kicker">Journal / 01</span>
+              <span class="xs muted row" style="gap:5px">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                預設私密 · 只留本機
+              </span>
+            </div>
+            <h2 class="pane-title">此刻，哪一個念頭正佔據著你？</h2>
+            <p class="pane-sub">不用急著找出答案。先記下現在的情緒張力與腦海裡反覆盤旋的句子，我們慢慢將它拆解開來。</p>
+          </header>
+
+          <div class="panel col" style="gap:12px">
+            <div class="ruler-head">
+              <span class="sm sub wide">情緒張力尺</span>
+              <div class="ruler-val">
+                <span class="serif md medium clay-t" id="pre-word">沉重</span>
+                <span class="ruler-num" id="pre-num">7</span>
+                <span class="mono xs muted">/ 10</span>
+              </div>
+            </div>
+            <div class="ruler-wrap">
+              <div class="ruler-ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i></div>
+              <input type="range" class="ruler" id="pre-slider" min="1" max="10" value="7" data-act="pre-slider" aria-label="拆解前情緒張力" />
+            </div>
+            <div class="ruler-legend"><span>01 平靜</span><span>05 緊繃</span><span>10 過載</span></div>
+          </div>
+
+          <div>
+            <span class="sm sub wide" style="display:block;margin-bottom:10px">選擇最貼近的索引分類</span>
+            <div class="cat-grid" id="cat-grid"></div>
+          </div>
+
+          <div class="panel col" style="gap:14px">
+            <div class="row between hair-b" style="padding-bottom:10px">
+              <span class="sm sub row" style="gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3A5445" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" x2="2" y1="8" y2="22"/><line x1="17.5" x2="9" y1="15" y2="15"/></svg>
+                寫下腦海裡的那句原話
+              </span>
+              <span class="mono xs muted" id="entry-date">TODAY</span>
+            </div>
+            <textarea class="textarea" id="thought-input" rows="4" placeholder="例如：這次模擬考數學又考砸了，我肯定考不上理想大學，感覺整個人生都完了……"></textarea>
+            <div class="hair-t" style="padding-top:12px">
+              <span class="xs muted" style="display:block;margin-bottom:6px">或者，點選一句常見的校園念頭體驗拆解：</span>
+              <div id="demo-thoughts"></div>
+            </div>
+          </div>
+
+          <div class="col" style="gap:10px">
+            <button type="button" class="btn btn-primary btn-block" data-act="start-cbt">
+              <span>開始四步思維拆解</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <div class="center">
+              <button type="button" class="safety-link" data-act="safety-demo">評審演示：測試安全紅線危機關懷攔截</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 階段 2：CBT 對談筆記本 -->
+        <div id="stage-chat" class="hidden col" style="gap:22px">
+          <div class="hair-b" style="padding-bottom:16px">
+            <div class="row between sm" style="margin-bottom:14px">
+              <div class="row" style="gap:8px">
+                <span class="serif medium" id="chat-cat">學業考試</span>
+                <span class="muted">·</span>
+                <span class="mono xs clay-t" id="chat-tension">TENSION 7/10</span>
+              </div>
+              <button type="button" class="btn-link" data-act="reset-entry">重新書寫</button>
+            </div>
+            <div class="stepbar" id="stepbar"></div>
+          </div>
+
+          <div class="msg-list" id="msg-list"></div>
+
+          <div id="chat-input-panel" class="hair-t col" style="gap:12px;padding-top:16px">
+            <div class="quick-area" id="quick-area"></div>
+            <form class="composer" data-form="chat">
+              <textarea id="chat-input" rows="2" placeholder="慢慢寫下你的回應……（Enter 送出，Shift+Enter 換行）"></textarea>
+              <button type="submit" class="send-btn" id="chat-send" aria-label="送出回應">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <div id="wrapup-panel" class="hidden hair-t col" style="gap:22px;padding-top:20px">
+            <div class="panel col" style="gap:12px">
+              <div class="ruler-head">
+                <span class="sm sub wide">重測此刻的情緒張力</span>
+                <div class="ruler-val">
+                  <span class="serif md medium pine-t" id="post-word">微瀾</span>
+                  <span class="ruler-num" id="post-num">4</span>
+                  <span class="mono xs muted">/ 10</span>
+                </div>
+              </div>
+              <div class="ruler-wrap">
+                <div class="ruler-ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i></div>
+                <input type="range" class="ruler" id="post-slider" min="1" max="10" value="4" data-act="post-slider" aria-label="拆解後情緒張力" />
+              </div>
+              <div class="row between hair-t sm" style="padding-top:10px">
+                <span class="muted">張力變化刻記</span>
+                <span class="delta-line pine-t" id="delta-text">7 → 4（緩解 3 分）</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="sm sub wide" style="display:block;margin-bottom:10px">挑選或寫下一個「5 分鐘內可執行的微行動」</span>
+              <div class="col" style="gap:8px" id="micro-chips"></div>
+              <input class="input mt-sm" id="custom-action" type="text" placeholder="也可以自訂一件現在就能做到的小事……" />
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" data-act="make-card">
+              <span>收攏為「思維重構卡」</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 階段 3：思維重構卡 -->
+        <div id="stage-card" class="hidden col" style="gap:22px">
+          <div class="row between">
+            <span class="kicker">Postcard / 03</span>
+            <span class="mono xs sub row" style="gap:6px" id="card-privacy-pill"></span>
+          </div>
+          <div id="postcard-mount"></div>
+          <div class="col" style="gap:10px">
+            <div class="action-grid">
+              <button type="button" class="btn btn-ghost" data-act="save-card">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3A5445" stroke-width="1.5"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span>更新卡片冊</span>
+              </button>
+              <button type="button" class="btn btn-ghost" data-act="export-current">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#545D55" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>導出明信片 PNG</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-act="share-current">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>透過「雙開關」授權寄給輔導員</span>
+            </button>
+            <button type="button" class="btn-link" data-act="reset-entry" style="align-self:center">展開一張新的日記紙</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子頁：我的卡片冊 -->
+      <div id="pane-cards" class="hidden col" style="gap:20px">
+        <header class="row between hair-b" style="padding-bottom:14px;align-items:flex-end">
+          <div>
+            <span class="kicker">Archive</span>
+            <h2 class="pane-title">我的卡片冊</h2>
+          </div>
+          <span class="mono sm sub" id="card-count">0 張</span>
+        </header>
+        <div class="filter-row" id="card-filters"></div>
+        <div class="col" style="gap:20px" id="cards-list"></div>
+      </div>
+
+      <!-- 子頁：林間小憩 -->
+      <div id="pane-rest" class="hidden col" style="gap:20px">
+        <header class="hair-b" style="padding-bottom:14px">
+          <span class="kicker">Rest / 林間小憩</span>
+          <h2 class="pane-title">先讓呼吸慢下來</h2>
+          <p class="pane-sub">不需要任何輸入，跟著圓圈的節奏呼吸一分鐘；準備好了，再回去拆解念頭。</p>
+        </header>
+        <div class="panel center col" style="gap:16px;align-items:center;padding:30px 20px">
+          <div class="breath-circle" style="width:120px;height:120px"></div>
+          <p class="serif md pine-t" style="margin:0">吸氣 4 秒 · 停 2 秒 · 呼氣 6 秒</p>
+          <button type="button" class="btn btn-primary" data-act="breath-start">開始一分鐘呼吸儀式</button>
+        </div>
+        <div class="panel col" style="gap:12px">
+          <span class="sm medium">即時支援 · 隨時都在</span>
+          <div id="rest-hotlines"></div>
+        </div>
+        <p class="foot-note">本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p>
+      </div>
+    </section>
+
+    <!-- SECTION: view-counselor -->
+    <section id="view-counselor" class="wrap-c hidden col" style="gap:24px">
+      <div class="row between wrap hair-b" style="padding-bottom:18px;align-items:flex-end">
+        <div>
+          <span class="kicker">Empathy Desk / Counselor</span>
+          <h2 class="pane-title">輕量化共感看板</h2>
+        </div>
+        <p class="sm sub" style="max-width:340px;margin:0;line-height:1.8">僅顯示學生透過「雙開關」主動授權寄出的明信片；無後台監控權限，學生可隨時撤回。</p>
+      </div>
+
+      <div>
+        <div class="stat-band">
+          <div class="stat"><div class="k">待回信件</div><div class="n clay-t" id="stat-pending">0</div></div>
+          <div class="stat"><div class="k">活躍代號</div><div class="n" id="stat-ids">0</div></div>
+          <div class="stat"><div class="k">平均張力緩解</div><div class="n pine-t" id="stat-relief">-0.0</div></div>
+        </div>
+        <p class="mono xs muted right" style="margin:8px 0 0">* 以上數據僅基於學生主動授權分享之紀錄統計</p>
+      </div>
+
+      <div class="desk-grid">
+        <div id="c-list-col" class="col" style="gap:14px">
+          <div class="ctabs" id="c-tabs"></div>
+          <div class="filter-row" id="c-travelers"></div>
+          <div class="letter-list" id="c-letters"></div>
+        </div>
+        <div id="c-detail-col">
+          <div class="detail-pane" id="c-detail"></div>
+        </div>
+      </div>
+
+      <footer class="hair-t" style="padding-top:20px">
+        <p class="foot-note">本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- SECTION: bottom-nav -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <div class="grid">
+      <button type="button" class="nav-btn on" id="nav-room" data-act="stu-tab" data-tab="room">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" x2="2" y1="8" y2="22"/></svg>
+        <span>解憂樹洞</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-cards" data-act="stu-tab" data-tab="cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18"/></svg>
+        <span>我的卡片冊</span>
+        <span class="nav-badge hidden" id="reply-badge"></span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-rest" data-act="stu-tab" data-tab="rest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <span>林間小憩</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<canvas id="export-canvas" class="hidden"></canvas>
+
+<script>
+'use strict';
+/* =========================================================================
+   SECTION: js-core · 解憂樹洞 V4
+   自包含演示原型：無外部 CDN／字型／雲端依賴；資料以 localStorage 本地持久化。
+   推理引擎：內建高擬真 CBT 演示引擎；可切換對接自建 FastAPI（華為雲 MaaS）。
+   ========================================================================= */
+
+/* ---------- SECTION: icons ---------- */
+const IC = {
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="8" y2="8"/><circle cx="9" cy="8" r="2"/><line x1="4" x2="20" y1="16" y2="16"/><circle cx="15" cy="16" r="2"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+};
+function icon(name, size){ return '<span style="display:inline-flex;width:'+(size||14)+'px;height:'+(size||14)+'px;flex-shrink:0">'+IC[name]+'</span>'; }
+
+/* ---------- SECTION: utils ---------- */
+const $ = id => document.getElementById(id);
+function esc(s){
+  if(s===null||s===undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function nowTime(){ const d=new Date(); return '今天 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function dateStamp(){ const d=new Date(); return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'); }
+function shortDate(ts){ const d=new Date(ts||Date.now()); return (d.getMonth()+1)+'/'+d.getDate(); }
+function randId(){ return '#林間旅人-'+Math.floor(100+Math.random()*899); }
+function toast(msg, type, actLabel, actFn){
+  const root=$('toast-root'); const el=document.createElement('div');
+  el.className='toast'+(type==='error'?' err':type==='info'?' info':'');
+  const sp=document.createElement('span'); sp.textContent=msg; sp.style.lineHeight='1.6'; el.appendChild(sp);
+  if(actLabel&&actFn){ const b=document.createElement('button'); b.type='button'; b.textContent=actLabel;
+    b.addEventListener('click',()=>{actFn();el.remove();}); el.appendChild(b); }
+  root.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(6px)'; setTimeout(()=>el.remove(),280); }, actLabel?5000:3200);
+}
+
+/* ---------- SECTION: store ---------- */
+const LS_KEY='mindforest.v4';
+const COUNSELOR_CODE='COUNSELOR2026';
+const CRISIS_WORDS=['自殺','不想活','割腕','跳樓','傷害自己','結束生命','去死','活不下去','自殘','輕生','毀滅自己','了結自己'];
+const CATS=[
+  {name:'學業考試',cls:'cat-acad'},{name:'人際壓力',cls:'cat-soc'},
+  {name:'家庭期望',cls:'cat-fam'},{name:'自我懷疑',cls:'cat-self'}
+];
+const store={ accounts:[], cards:[], shared:[], engine:'mock', backendUrl:'http://localhost:8000/api/cbt/step' };
+let session=null;
+let stuRegMode=false, cnsRegMode=false;
+let cardFilter='all';
+let cFilter='all', cTraveler='all', cLetterId=null, cMobileDetail=false;
+let pendingWithdraw=null, withdrawTimer=null;
+let shareTarget=null, shareLv='lv1', helpPref='只需要靜靜傾聽與文字回應';
+let crisisDraft=null;
+let breathTimer=null;
+
+function seedAccounts(){ return [
+  {id:'acct-demo-student-739',role:'student',authType:'pass',anonId:'#林間旅人-739',displayName:'#林間旅人-739',pin:'2026',email:'traveler739@demo.local',password:'demo739'},
+  {id:'acct-demo-counselor-a',role:'counselor',authType:'email',anonId:'counselor-a',displayName:'輔導員 A',email:'counselor@demo.org',password:'demo2026'}
+];}
+function seedShared(){ const H=3600*1000, now=Date.now(); return [
+  {id:'seed-204-today',sourceCardId:'seed-src-204-today',ownerAccountId:'seed-owner-204',anonymousId:'#林間旅人-204',identityLevel:'lv1',displaySender:'#林間旅人-204',contactInfo:'',scope:'both',category:'家庭期望',biasType:'過度概括',preStress:7,postStress:3,helpPreference:'希望陪我一起想辦法',createdAt:'今天 09:20',shortDate:shortDate(now-2*H),createdTs:now-2*H,
+    card:{original:'昨晚只是晚了一小時開始溫習，家人又說我這樣考不上好大學，我覺得自己怎麼努力都永遠讓他們失望。',evidence:'上週生物小測進步了 12 分，而且前五天我都準時完成了複習清單，只是昨晚真的太累需要喘口氣。',perspective:'家人的語氣其實反映了他們的擔心，並不等於否定我全部的努力；我可以主動分享我的進度表，讓彼此都更安心。',action:'今晚飯後花 5 分鐘，寫下兩件這週已完成的學習進度，找個輕鬆的時機和家人聊聊。'},
+    transcript:[
+      {role:'student',text:'昨晚只是晚了一小時開始溫習，家人又說我這樣考不上好大學，我覺得自己怎麼努力都永遠讓他們失望。'},
+      {role:'ai',biasType:'過度概括',text:'聽起來你明明已經努力了很久，卻因為一次疲憊而被全盤否定，心裡一定很委屈。這個念頭裡似乎藏著「過度概括」的慣性——把昨晚一次小插曲放大成了「永遠讓他們失望」。我們先找找客觀證據：最近一兩週有哪些具體事實，證明你其實一直在前進？'},
+      {role:'student',text:'上週生物小測進步了 12 分，前五天也都有完成複習清單。'},
+      {role:'ai',text:'這些進步非常真實。如果換作是你最要好的朋友遇到同樣的狀況，你會怎麼用更溫和平衡的話來安慰他？'},
+      {role:'student',text:'家人的擔心不等於我一無是處，偶爾累了慢一點也是正常的，把進度跟他們溝通會好很多。'}],
+    reply:null,studentFollowUp:null},
+  {id:'seed-204-prev',sourceCardId:'seed-src-204-prev',ownerAccountId:'seed-owner-204',anonymousId:'#林間旅人-204',identityLevel:'lv1',displaySender:'#林間旅人-204',contactInfo:'',scope:'summary_only',category:'學業考試',biasType:'災難化',preStress:9,postStress:6,helpPreference:'只需要靜靜傾聽與文字回應',createdAt:'3 天前 21:40',shortDate:shortDate(now-74*H),createdTs:now-74*H,
+    card:{original:'期中前兩週還沒背完重點，這次考試一定大滑坡，徹底完蛋。',evidence:'核心知識框架其實已經整理完畢，距離考試還有 14 天可以分段複習。',perspective:'進度落後是提醒我調整節奏的訊號，不是結局；每天穩穩完成一個小章節就來得及。',action:'用便利貼只寫下今晚 20 分鐘要看的第一個章節標題。'},
+    transcript:[],reply:{counselorName:'輔導員 A',text:'旅人你好，看到你把張力從 9 分穩穩降到 6 分，還替自己擬定了 20 分鐘的小起點，這份自我覺察非常可貴。記得每天留一點喘息空間，我們一直在這裡支持你。',hasInvite:false,inviteNote:'',repliedAt:'2 天前 10:15'},studentFollowUp:null},
+  {id:'seed-204-earlier',sourceCardId:'seed-src-204-earlier',ownerAccountId:'seed-owner-204',anonymousId:'#林間旅人-204',identityLevel:'lv1',displaySender:'#林間旅人-204',contactInfo:'',scope:'summary_only',category:'自我懷疑',biasType:'非黑即白',preStress:8,postStress:5,helpPreference:'只需要靜靜傾聽與文字回應',createdAt:'6 天前 22:10',shortDate:shortDate(now-145*H),createdTs:now-145*H,
+    card:{original:'數學課上被點名回答卡住了，全班一定覺得我什麼都不會。',evidence:'課後旁邊同學說那題本來就很繞，而且上週我還幫他解過另一道難題。',perspective:'一時卡住只是還沒理順思路，不代表我的理解力有問題，大家也不會一直放大我的小失誤。',action:'把那題解題步驟重新抄寫一遍，給自己倒杯溫水早點休息。'},
+    transcript:[],reply:{counselorName:'輔導員 A',text:'被點名時緊張卡住其實非常常見，你願意回頭向事實求證，已經幫自己拆掉了很大一塊心理負擔。',hasInvite:false,inviteNote:'',repliedAt:'5 天前 11:05'},studentFollowUp:null},
+  {id:'seed-lv3-demo',sourceCardId:'seed-src-lv3-demo',ownerAccountId:'seed-owner-812',anonymousId:'#林間旅人-812',identityLevel:'lv3',displaySender:'高二學生 B',contactInfo:'週四午休 13:15 可至輔導室',scope:'summary_only',category:'人際壓力',biasType:'讀心術',preStress:8,postStress:5,helpPreference:'想預約線下面談',createdAt:'昨天 17:50',shortDate:shortDate(now-22*H),createdTs:now-22*H,
+    card:{original:'小組分組討論時同學沒有採納我的建議，他們一定覺得我能力很差、不想和我一組。',evidence:'組長其實有把我的兩個資料來源放進簡報裡，只是時間有限選了比較快完成的方案。',perspective:'點子沒被選中是對方案效率的考量，不是對我個人價值的否定；下次我可以更自在表達想法。',action:'深呼吸三次，傳一句友善的確認訊息給組員，整理自己負責的那頁內容。'},
+    transcript:[],reply:null,studentFollowUp:null}
+];}
+function seedCards739(){ const now=Date.now(); return [
+  {id:'seed-739-private-1',ownerAccountId:'acct-demo-student-739',anonymousId:'#林間旅人-739',category:'自我懷疑',biasType:'非黑即白',preStress:7,postStress:4,createdAt:'昨天 20:30',shortDate:shortDate(now-18*3600*1000),createdTs:now-18*3600*1000,
+    card:{original:'今天英文口語練習卡詞了兩次，覺得自己完全不適合公開表達，表現糟透了。',evidence:'前面兩分鐘其實講得很順暢，同學課後也說我的觀點很有趣，只是中段緊張停頓了幾秒。',perspective:'偶爾卡詞是緊張的自然反應，不代表整個表達失敗；允許自己不完美，反而更能放鬆發揮。',action:'對著鏡子放慢語速，把今天卡詞的那句話微笑重念兩遍。'},
+    transcript:[],sharedCardId:null,sharedMeta:null}
+];}
+function loadStore(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ const d=JSON.parse(raw);
+      store.accounts=d.accounts||[]; store.cards=d.cards||[]; store.shared=d.shared||[];
+      store.engine=d.engine||'mock'; store.backendUrl=d.backendUrl||store.backendUrl;
+      if(!store.accounts.length) store.accounts=seedAccounts();
+      return;
+    }
+  }catch(e){ /* 本地儲存不可用時改用記憶體模式 */ }
+  store.accounts=seedAccounts(); store.shared=seedShared(); store.cards=seedCards739();
+  saveStore();
+}
+function saveStore(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({accounts:store.accounts,cards:store.cards,shared:store.shared,engine:store.engine,backendUrl:store.backendUrl})); }
+  catch(e){ /* 記憶體模式 */ }
+}
+function upsertAccount(a){ const i=store.accounts.findIndex(x=>x.id===a.id); if(i>=0)store.accounts[i]=a; else store.accounts.push(a); saveStore(); }
+function upsertCard(c){ const i=store.cards.findIndex(x=>x.id===c.id); if(i>=0)store.cards[i]=c; else store.cards.unshift(c); saveStore(); }
+function upsertShared(s){ const i=store.shared.findIndex(x=>x.id===s.id); if(i>=0)store.shared[i]=s; else store.shared.unshift(s); saveStore(); }
+function removeShared(id){ store.shared=store.shared.filter(x=>x.id!==id); saveStore(); }
+
+/* ---------- SECTION: cbt-engine ---------- */
+function detectCrisis(text){ if(!text)return false; const t=String(text).replace(/\s+/g,''); return CRISIS_WORDS.some(k=>t.includes(k)); }
+function analyzeBias(text, category){
+  const c=String(text||'');
+  if(/應該|必須|一定要|不該|絕不能/.test(c)) return {type:'應該句式',explain:'用過於嚴苛的「應該／必須」標準要求自己，一旦落空便引發強烈自責。'};
+  if(/完了|完蛋|毀了|考不上|死定|徹底|世界末日/.test(c)) return {type:'災難化',explain:'把眼前的一次挫折，直接推演成「整個未來都會徹底毀掉」的最壞結局。'};
+  if(/排擠|討厭我|一定覺得|背後說|已讀不回|瞧不起|看不起/.test(c)) return {type:'讀心術',explain:'在缺乏確切事實的情況下，先預設他人對自己抱持負面評價或排斥。'};
+  if(/永遠|總是|每次都|從來沒|沒有一次|大家都不/.test(c)) return {type:'過度概括',explain:'把單一事件的不順利，延伸成「永遠如此、無論怎麼做都沒用」的全面結論。'};
+  if(/完全失敗|一無是處|沒用|糟透|滿分|錯了一題/.test(c)) return {type:'非黑即白',explain:'把結果看成只有「完美」與「徹底失敗」兩個極端，忽略了中間的成長與努力。'};
+  const fb={'學業考試':{type:'災難化',explain:'面對成績起伏時，大腦容易瞬間放大最壞的長遠後果。'},
+    '人際壓力':{type:'讀心術',explain:'在互動出現空白或模糊時，容易往負面方向猜測他人想法。'},
+    '家庭期望':{type:'過度概括',explain:'因單次期待落差，就將自己整體努力貼上「不夠好」的標籤。'},
+    '自我懷疑':{type:'非黑即白',explain:'對自己要求極高，難以容忍過程中的小失誤或過渡狀態。'}};
+  return fb[category]||fb['自我懷疑'];
+}
+function simulateStep(p){
+  const bias=analyzeBias(p.initialThought+' '+(p.userInput||''), p.category);
+  if(p.step===1){
+    const emp={'學業考試':'能感受到這場測驗帶給你沉甸甸的緊繃感。在分數波動的當下，大腦往往會第一時間拉響警報。',
+      '人際壓力':'在關係裡感到懸在半空中、不確定對方的態度時，那份不安真的很消耗心力，謝謝你願意寫下來。',
+      '家庭期望':'背負著家人的期待又害怕讓彼此失望，那種想做好卻透不過氣的拉扯，的確讓人非常疲憊。',
+      '自我懷疑':'當心裡住著一個非常嚴苛的聲音時，不管做什麼都很容易累；願意停下來看著它，已經是很好的開始。'};
+    return {biasType:bias.type,biasExplain:bias.explain,
+      reply:(emp[p.category]||emp['自我懷疑'])+'\n\n如果我們暫時退後一步，像翻閱一頁客觀紀錄一樣看著這句念頭——有哪些具體的現實證據，其實並不完全支持這個最壞的結論？',
+      quickReplies:['其實我之前也有發揮不錯的時候，平常作業大多按時完成','對方前幾天還跟我相處得很好，今天可能只是剛好在忙','仔細想想，這次只是一小部分沒做好，不是全部都失敗']};
+  }
+  if(p.step===2){
+    return {reply:'你找出的這些事實很有份量。它們提醒了我們，剛才那個沉重的念頭漏掉了很多對你公平的線索。\n\n現在試著換一個位置：如果是你最在乎的朋友遇到一模一樣的狀況，你會用哪一句更溫和、也更貼近真實的話來回應他？',
+      quickReplies:['一次失利只是提醒我調整節奏，並不代表我的未來已經定型','在還沒確認事實以前先別責怪自己，我已經盡力去面對了','允許自己有不完美的瞬間，慢慢修正本身就是成長']};
+  }
+  const micro={'學業考試':['只挑 1 道錯題，花 5 分鐘看懂解題思路即可','整理書桌並倒一杯溫水，做 3 次緩慢呼吸','在便條紙寫下明天第一個 20 分鐘小目標'],
+    '人際壓力':['暫時把手機反扣 5 分鐘，聽一首安靜的曲子','去洗把臉，把注意力先帶回呼吸與當下','記下 2 個對方過去曾對自己友善的小瞬間'],
+    '家庭期望':['在備忘錄記下這週已完成的學習進度，留待輕鬆時分享','做 3 組 4-4-6 慢呼吸，今晚讓自己準時休息','寫下一句肯定自己最近努力的話'],
+    '自我懷疑':['在紙上寫下今天已經順利完成的 1 件小事','起身伸展肩頸 3 分鐘，暫停腦中挑剔的聲音','給自己倒一杯溫茶，允許接下來 5 分鐘純粹放空']};
+  return {reply:'這句話既有根據，也帶著一份溫柔的餘裕。你已經親手替原本緊繃的念頭鬆開了結。\n\n最後，請重新感受一下此刻的情緒張力，並挑選一件 5 分鐘內能做到的微行動，把這次梳理收進一張明信片裡。',
+    readyForStep4:true, microActionOptions:micro[p.category]||micro['自我懷疑']};
+}
+async function callEngine(payload){
+  if(store.engine==='api'&&store.backendUrl){
+    try{
+      const ctrl=new AbortController(); const tid=setTimeout(()=>ctrl.abort(),8000);
+      const res=await fetch(store.backendUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});
+      clearTimeout(tid);
+      if(res.ok){ const j=await res.json(); if(j&&j.reply) return j; }
+      throw new Error('bad payload');
+    }catch(e){ toast('自建後端未連線，已自動切換回內建高擬真演示引擎','info'); }
+  }
+  await new Promise(r=>setTimeout(r,680));
+  return simulateStep(payload);
+}
+
+/* ---------- SECTION: cbt-session ---------- */
+let cbt=null;
+function freshCbt(){ return {category:'學業考試',preStress:7,postStress:4,step:0,initialThought:'',biasType:'',biasExplain:'',evidenceText:'',perspectiveText:'',messages:[],savedCardId:null,microChecked:false}; }
+function tensionWord(n){ n=Number(n);
+  if(n<=2)return{w:'平靜',c:'pine-t'}; if(n<=4)return{w:'微瀾',c:'pine-t'};
+  if(n<=6)return{w:'緊繃',c:'sub'}; if(n<=8)return{w:'沉重',c:'clay-t'}; return{w:'過載',c:'crimson-t'}; }
+function updatePre(v){ cbt.preStress=Number(v); const t=tensionWord(v);
+  $('pre-word').textContent=t.w; $('pre-word').className='serif md medium '+t.c; $('pre-num').textContent=v; }
+function updatePost(v){ cbt.postStress=Number(v); const t=tensionWord(v);
+  $('post-word').textContent=t.w; $('post-word').className='serif md medium '+t.c; $('post-num').textContent=v;
+  const diff=cbt.preStress-Number(v); const el=$('delta-text');
+  if(diff>0){ el.textContent=cbt.preStress+' → '+v+'（緩解 '+diff+' 分）'; el.className='delta-line pine-t'; }
+  else if(diff===0){ el.textContent=cbt.preStress+' → '+v+'（維持平穩）'; el.className='delta-line sub'; }
+  else{ el.textContent=cbt.preStress+' → '+v+'（仍感沉重，可考慮授權尋求陪伴）'; el.className='delta-line clay-t'; } }
+function renderCats(){
+  $('cat-grid').innerHTML=CATS.map(c=>
+    '<button type="button" class="cat-btn '+c.cls+(cbt.category===c.name?' on':'')+'" data-act="pick-cat" data-cat="'+esc(c.name)+'">'+esc(c.name)+'</button>').join('');
+}
+const DEMO_THOUGHTS=[
+  {cat:'學業考試',stress:8,text:'這次模擬考又考砸了，我肯定考不上理想大學，感覺整個人生都徹底完了。',label:'「這次模擬考又考砸了，我肯定考不上理想大學……」'},
+  {cat:'人際壓力',stress:7,text:'同學今天已讀不回我的訊息，他們一定是在背後討厭我、故意排擠我。',label:'「同學今天已讀不回我的訊息，他們一定在排擠我……」'},
+  {cat:'自我懷疑',stress:8,text:'我應該每次測驗都拿滿分，只要錯了一題就代表我完全失敗、很沒用。',label:'「我應該每次測驗都拿滿分，只要錯一題就完全失敗……」'}
+];
+function renderDemoThoughts(){
+  $('demo-thoughts').innerHTML=DEMO_THOUGHTS.map((d,i)=>
+    '<button type="button" class="demo-thought" data-act="fill-demo" data-idx="'+i+'"><span class="no">0'+(i+1)+'</span><span class="tx">'+esc(d.label)+'</span></button>').join('');
+}
+function showStage(name){
+  ['entry','chat','card'].forEach(s=>$('stage-'+s).classList.toggle('hidden',s!==name));
+}
+function resetToEntry(keepDraft){
+  const draft=keepDraft&&cbt?cbt.initialThought:'';
+  cbt=freshCbt();
+  $('thought-input').value=draft||'';
+  $('pre-slider').value=7; updatePre(7);
+  renderCats(); showStage('entry');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const STEPS=['01 共情確認','02 覺察盲點','03 尋找證據','04 平衡視角'];
+function renderStepbar(active){
+  $('stepbar').innerHTML=STEPS.map((s,i)=>{
+    const n=i+1; const cls=n<active?'done':n===active?'on':'';
+    return '<div class="step '+cls+'"><i></i><span>'+s+'</span></div>';
+  }).join('');
+}
+function renderMessages(){
+  $('msg-list').innerHTML=cbt.messages.map((m,idx)=>{
+    if(m.role==='student'){
+      return '<div class="msg-me reveal"><div class="bubble"><span class="who">'+(idx===0?'記下的原念頭':'我的回應')+'</span><p>'+esc(m.text)+'</p></div></div>';
+    }
+    const note=m.biasType?'<div class="bias-note"><div class="bt">'+icon('compass',13)+'<span>盲點批註 · '+esc(m.biasType)+'</span></div>'+(m.biasExplain?'<p>'+esc(m.biasExplain)+'</p>':'')+'</div>':'';
+    return '<div class="msg-ai reveal">'+note+'<p>'+esc(m.text)+'</p></div>';
+  }).join('');
+}
+function appendTyping(){
+  const el=document.createElement('div'); el.id='typing'; el.className='typing';
+  el.innerHTML='<span class="bdot"></span><span class="bdot"></span><span class="bdot"></span><span class="serif" style="margin-left:4px">正在傾聽與整理提問……</span>';
+  $('msg-list').appendChild(el); el.scrollIntoView({behavior:'smooth',block:'end'});
+}
+function removeTyping(){ const el=$('typing'); if(el)el.remove(); }
+function renderQuick(list){
+  const area=$('quick-area');
+  if(!list||!list.length){ area.innerHTML=''; return; }
+  area.innerHTML='<span class="xs muted">思考靈感（點選可直接引用）：</span><div class="quick-row">'+
+    list.map(t=>'<button type="button" class="quick-chip" data-act="quick" data-text="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>';
+}
+async function startCbt(){
+  const thought=$('thought-input').value.trim();
+  if(!thought){ toast('請先在日記紙上寫下困擾你的念頭','info'); $('thought-input').focus(); return; }
+  if(detectCrisis(thought)){ openCrisis(thought,'entry'); return; }
+  const pre=Number($('pre-slider').value||7);
+  cbt={...freshCbt(),category:cbt.category,preStress:pre,postStress:Math.max(1,pre-3),step:1,initialThought:thought,messages:[{role:'student',text:thought}]};
+  showStage('chat');
+  $('chat-input-panel').classList.remove('hidden');
+  $('wrapup-panel').classList.add('hidden');
+  $('chat-cat').textContent=cbt.category;
+  $('chat-tension').textContent='TENSION '+pre+'/10';
+  renderStepbar(1); renderMessages(); appendTyping();
+  const res=await callEngine({category:cbt.category,step:1,userInput:thought,initialThought:thought,preStress:pre,history:cbt.messages});
+  removeTyping();
+  cbt.biasType=res.biasType||'認知盲點'; cbt.biasExplain=res.biasExplain||'';
+  cbt.messages.push({role:'ai',biasType:cbt.biasType,biasExplain:cbt.biasExplain,text:res.reply});
+  renderStepbar(2); renderMessages(); renderQuick(res.quickReplies);
+}
+async function submitChat(text){
+  const input=$('chat-input'); const btn=$('chat-send');
+  const t=(text!==undefined?text:input.value).trim();
+  if(!t||btn.disabled||!cbt||cbt.step<1)return;
+  if(detectCrisis(t)){ input.value=''; openCrisis(t,'chat'); return; }
+  input.value=''; btn.disabled=true; renderQuick([]);
+  if(cbt.step===1)cbt.evidenceText=t;
+  if(cbt.step===2)cbt.perspectiveText=t;
+  cbt.messages.push({role:'student',text:t});
+  renderMessages(); appendTyping();
+  const next=cbt.step+1; cbt.step=next;
+  renderStepbar(Math.min(next+1,4));
+  const res=await callEngine({category:cbt.category,step:next,userInput:t,initialThought:cbt.initialThought,history:cbt.messages});
+  removeTyping(); btn.disabled=false;
+  cbt.messages.push({role:'ai',text:res.reply});
+  renderMessages();
+  if(res.readyForStep4){
+    renderStepbar(4);
+    $('chat-input-panel').classList.add('hidden');
+    $('wrapup-panel').classList.remove('hidden');
+    const suggested=Math.max(1,cbt.preStress-3);
+    $('post-slider').value=suggested; updatePost(suggested);
+    const opts=res.microActionOptions||['倒一杯溫水，靜靜做三次深呼吸'];
+    $('custom-action').value=opts[0];
+    $('micro-chips').innerHTML=opts.map((o,i)=>'<button type="button" class="micro-chip'+(i===0?' on':'')+'" data-act="pick-micro" data-text="'+esc(o)+'">'+esc(o)+'</button>').join('');
+    $('wrapup-panel').scrollIntoView({behavior:'smooth',block:'start'});
+  }else{
+    renderQuick(res.quickReplies);
+  }
+}
+function makeCard(){
+  const action=$('custom-action').value.trim()||'先起身倒一杯溫水，做三次緩慢呼吸。';
+  cbt.postStress=Number($('post-slider').value||4);
+  cbt.microChecked=false;
+  const content={
+    original:cbt.initialThought,
+    evidence:cbt.evidenceText||'雖然眼前有壓力，但過往的努力與客觀事實依然存在。',
+    perspective:cbt.perspectiveText||'這只是一段過渡中的挑戰，不代表我的全部價值，我可以一步一步調整。',
+    action:action
+  };
+  /* UX：生成即自動私密保存，避免未保存流失 */
+  const id=saveCard(content,true);
+  cbt.savedCardId=id;
+  showStage('card');
+  renderPostcardStage(true);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function cardRecordFromCbt(content){
+  const now=Date.now();
+  return {id:'card-'+now,ownerAccountId:session.id,anonymousId:session.anonId,category:cbt.category,biasType:cbt.biasType,
+    preStress:cbt.preStress,postStress:cbt.postStress,createdAt:nowTime(),shortDate:shortDate(now),createdTs:now,
+    card:content,transcript:[...cbt.messages],sharedCardId:null,sharedMeta:null};
+}
+function saveCard(content,silent){
+  if(!session)return null;
+  if(cbt&&cbt.savedCardId){
+    const ex=store.cards.find(c=>c.id===cbt.savedCardId);
+    if(ex){ ex.card=content; upsertCard(ex); if(!silent)toast('已更新並收進「我的卡片冊」'); return ex.id; }
+  }
+  const rec=cardRecordFromCbt(content);
+  upsertCard(rec); renderCardsPane();
+  if(!silent)toast('已收進「我的卡片冊」（預設私密留存）','success','前往查看',()=>switchStuTab('cards'));
+  return rec.id;
+}
+function editedCardContent(){
+  return {original:$('edit-original').value.trim(),evidence:$('edit-evidence').value.trim(),perspective:$('edit-perspective').value.trim(),action:$('edit-action').value.trim()};
+}
+function renderPostcardStage(anim){
+  const rec=store.cards.find(c=>c.id===cbt.savedCardId);
+  const card=rec?rec.card:{original:cbt.initialThought,evidence:cbt.evidenceText,perspective:cbt.perspectiveText,action:''};
+  const diff=cbt.preStress-cbt.postStress;
+  const deltaTxt=diff>0?'(-'+diff+')':diff===0?'(平穩)':'(+'+Math.abs(diff)+')';
+  $('card-privacy-pill').innerHTML=icon('lock',12)+'<span>已自動私密保存 · 未外流</span>';
+  $('postcard-mount').innerHTML=
+  '<article class="postcard"><div class="inner col" style="gap:20px">'+
+    '<div class="row-top between hair-b" style="padding-bottom:16px">'+
+      '<div class="col" style="gap:8px">'+
+        '<div class="row mono xs muted" style="gap:6px"><span style="color:var(--ink);font-family:var(--sans);font-weight:500">'+esc(cbt.category)+'</span><span>/</span><span class="clay-t">覺察：'+esc(cbt.biasType)+'</span></div>'+
+        '<div class="row" style="gap:8px;align-items:baseline"><span class="xs muted">情緒張力</span><span class="serif lg semi">'+cbt.preStress+' → '+cbt.postStress+'</span><span class="mono xs pine-t">'+deltaTxt+'</span></div>'+
+      '</div>'+
+      '<div class="stamp'+(anim?' anim':'')+'"><span class="s1">Mind Forest</span><span class="s2">'+esc(session.anonId)+'</span><span class="s3">'+dateStamp()+'</span></div>'+
+    '</div>'+
+    '<div class="col" style="gap:18px">'+
+      '<div class="card-field"><label>原來的念頭 · Original Thought</label><textarea id="edit-original" rows="2">'+esc(card.original)+'</textarea></div>'+
+      '<div class="card-field ev"><label>客觀證據 · Reality Check</label><textarea id="edit-evidence" rows="2">'+esc(card.evidence)+'</textarea></div>'+
+      '<div class="card-field pv"><label>更平衡的新視角 · Balanced Perspective</label><textarea id="edit-perspective" rows="2">'+esc(card.perspective)+'</textarea></div>'+
+    '</div>'+
+    '<div class="dash-t" style="padding-top:16px"><div class="row-top" style="gap:12px">'+
+      '<button type="button" class="micro-check" id="micro-check" data-act="micro-check" aria-label="勾選微行動">'+IC.check+'</button>'+
+      '<div class="card-field ac grow"><label>5 分鐘微行動 · Next Tiny Step</label><textarea id="edit-action" rows="2">'+esc(card.action)+'</textarea></div>'+
+    '</div></div>'+
+    '<p class="card-hint">點擊任意段落文字即可直接微調措辭 · 修改會同步至卡片冊</p>'+
+  '</div></article>';
+  const chk=$('micro-check'); chk.querySelector('svg').style.display='none';
+}
+
+/* ---------- SECTION: crisis & breath ---------- */
+const HOTLINES=[
+  {name:'澳門明愛生命熱線（24 小時）',desc:'點擊即可直接撥號，即時傾聽',num:'2852 5222',tel:'28525222',color:'var(--crimson)'},
+  {name:'社會工作局輔導熱線（24 小時）',desc:'專業社工情緒支援',num:'2826 1126',tel:'28261126',color:'var(--pine)'},
+  {name:'緊急求助',desc:'若正面臨立即人身危險，請立刻求助',num:'999',tel:'999',color:'var(--crimson)'}
+];
+function hotlineHtml(){
+  return '<div class="hotlines" style="margin:0;border-top:none">'+HOTLINES.map(h=>
+    '<a class="hotline" href="tel:'+h.tel+'"><div class="min0"><div class="hn">'+esc(h.name)+'</div><div class="hd">'+esc(h.desc)+'</div></div>'+
+    '<span class="num" style="color:'+h.color+'">'+icon('phone',13)+esc(h.num)+'</span></a>').join('')+'</div>';
+}
+function openCrisis(draftText, from){
+  crisisDraft={text:draftText||'',from:from||'entry'};
+  const root=$('modal-root');
+  root.innerHTML=
+  '<div class="crisis-back"><div class="crisis-card reveal">'+
+    '<div class="crisis-ic">'+IC.heart+'</div>'+
+    '<h3>此刻請先停下來，你並不孤單</h3>'+
+    '<p class="lead">我們注意到你現在承受著非常沉重的痛苦。系統已先暫停一般思維拆解，請直接聯絡以下免費且完全保密的澳門專業即時支援，讓受過訓練的輔導員此刻陪著你。</p>'+
+    hotlineHtml()+
+    '<p class="xs muted" style="line-height:1.8;margin:14px 0">本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p>'+
+    '<button type="button" class="btn btn-dark btn-block" data-act="crisis-close">我已記下支援熱線，返回平靜頁面</button>'+
+    '<button type="button" class="btn-link" data-act="crisis-breath" style="width:100%;margin-top:6px">先做一分鐘呼吸練習，讓心跳慢下來</button>'+
+  '</div></div>';
+  document.body.style.overflow='hidden';
+}
+function closeCrisis(){
+  $('modal-root').innerHTML=''; document.body.style.overflow='';
+  const draft=crisisDraft?crisisDraft.text:'';
+  crisisDraft=null;
+  if(session&&session.role==='student'){ resetToEntry(true); if(draft)$('thought-input').value=draft; }
+}
+function openSupport(){
+  $('modal-root').innerHTML=
+  '<div class="modal-back" data-act="modal-back"><div class="modal-card">'+
+    '<div class="modal-head"><div><span class="kicker">Support</span><h3>即時支援 · 隨時都在</h3></div>'+
+    '<button type="button" class="x-btn" data-act="modal-close" aria-label="關閉">'+IC.x+'</button></div>'+
+    '<div class="modal-body">'+hotlineHtml()+
+    '<p class="xs muted" style="line-height:1.8;margin:14px 0 0">以上熱線均為澳門免費保密服務。本工具不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p></div>'+
+  '</div></div>';
+  document.body.style.overflow='hidden';
+}
+function startBreath(){
+  $('modal-root').innerHTML=
+  '<div class="breath-back">'+
+    '<div class="breath-circle"></div>'+
+    '<div class="breath-word" id="breath-word">吸氣……</div>'+
+    '<p class="breath-tip">跟著圓圈：脹大時緩緩吸氣 4 秒，停住 2 秒，縮小時慢慢呼氣 6 秒。肩膀放鬆，不用做到完美。</p>'+
+    '<button type="button" class="btn btn-ghost" data-act="breath-stop">結束練習</button>'+
+  '</div>';
+  document.body.style.overflow='hidden';
+  const words=['吸氣……','輕輕停住','呼氣……','很好，再來一次'];
+  let i=0;
+  const tick=()=>{ const el=$('breath-word'); if(!el){stopBreath();return;} el.textContent=words[i%words.length]; i++; };
+  tick(); breathTimer=setInterval(tick,4000);
+}
+function stopBreath(){
+  if(breathTimer){clearInterval(breathTimer);breathTimer=null;}
+  $('modal-root').innerHTML=''; document.body.style.overflow='';
+}
+
+/* ---------- SECTION: share-modal ---------- */
+function openShare(cardId){
+  if(!session)return;
+  shareTarget=cardId; shareLv='lv1'; helpPref='只需要靜靜傾聽與文字回應';
+  renderShareModal();
+  document.body.style.overflow='hidden';
+}
+function renderShareModal(){
+  /* 切換身分層級時保留已設定的內容開關與備註，避免狀態被重置 */
+  const prevScope=$('share-summary')?currentScope():null;
+  const prevNote=$('share-note')?$('share-note').value:'';
+  const prevLv2=$('share-lv2')?$('share-lv2').value:'';
+  const prevLv3n=$('share-lv3-name')?$('share-lv3-name').value:'';
+  const prevLv3c=$('share-lv3-contact')?$('share-lv3-contact').value:'';
+  const helps=['只需要靜靜傾聽與文字回應','想預約線下面談','需要緩解學業壓力的建議','希望陪我一起想辦法'];
+  const lvDesc={lv1:'完全匿名。輔導員僅見樹洞代號，可追蹤同一代號的情緒軌跡並發送單向回信。',
+    lv2:'半匿名。透露自訂暱稱或年級線索，讓輔導員提供更貼合學習階段的回應。',
+    lv3:'實名求助。自願公開稱呼與方便聯絡時段，適合安排輔導室線下面談。'};
+  $('modal-root').innerHTML=
+  '<div class="modal-back" data-act="modal-back"><div class="modal-card">'+
+    '<div class="modal-head"><div><span class="kicker">Privacy Bridge</span><h3>雙開關授權設定</h3></div>'+
+    '<button type="button" class="x-btn" data-act="modal-close" aria-label="關閉">'+IC.x+'</button></div>'+
+    '<div class="modal-body col" style="gap:22px">'+
+      '<div>'+
+        '<div class="row between" style="margin-bottom:12px"><span class="sm medium">開關一 · 分享身分</span><span class="mono xs pine-t">'+esc(session.anonId)+'</span></div>'+
+        '<div class="seg">'+['lv1','lv2','lv3'].map(lv=>
+          '<button type="button" class="seg-btn'+(shareLv===lv?' on':'')+'" data-act="share-lv" data-lv="'+lv+'">'+(lv==='lv1'?'Lv.1 樹洞代號':lv==='lv2'?'Lv.2 暱稱線索':'Lv.3 實名求助')+'</button>').join('')+'</div>'+
+        '<p class="xs sub" style="line-height:1.8;margin:10px 0 0">'+lvDesc[shareLv]+'</p>'+
+        (shareLv==='lv2'?'<input class="input mt-sm" id="share-lv2" type="text" placeholder="輸入自訂暱稱或年級線索（如：高二理科同學）" data-act="share-preview-input" />':'')+
+        (shareLv==='lv3'?'<div class="col mt-sm" style="gap:10px"><input class="input" id="share-lv3-name" type="text" placeholder="自願公開稱呼（演示可用：高二學生 A）" data-act="share-preview-input" /><input class="input" id="share-lv3-contact" type="text" placeholder="希望聯絡方式或方便時段（選填，如：週三午休可至輔導室）" data-act="share-preview-input" /></div>':'')+
+      '</div>'+
+      '<div class="hair-t" style="padding-top:18px">'+
+        '<span class="sm medium" style="display:block;margin-bottom:12px">開關二 · 傳送內容顆粒度</span>'+
+        '<label class="switch-row"><div class="min0"><div class="t">AI 結構化摘要卡（預設開啟）</div><div class="d">呈現原念頭、客觀證據、平衡新視角與張力變化</div></div>'+
+        '<input type="checkbox" class="sr" id="share-summary" checked data-act="scope-toggle" data-which="summary" /><span class="tswitch"></span></label>'+
+        '<label class="switch-row" style="margin-top:10px"><div class="min0"><div class="t">完整對話原文</div><div class="d">保留完整思維對話語氣；預設關閉以過濾隱私細節</div></div>'+
+        '<input type="checkbox" class="sr" id="share-transcript" data-act="scope-toggle" data-which="transcript" /><span class="tswitch"></span></label>'+
+      '</div>'+
+      '<div class="hair-t" style="padding-top:18px">'+
+        '<span class="sm medium" style="display:block;margin-bottom:10px">希望老師／輔導員如何協助？（選填）</span>'+
+        '<div class="row wrap" style="gap:6px">'+helps.map(h=>'<button type="button" class="help-chip'+(helpPref===h?' on':'')+'" data-act="help-pref" data-pref="'+esc(h)+'">'+esc(h)+'</button>').join('')+'</div>'+
+        '<input class="input mt-sm" id="share-note" type="text" placeholder="或留下一句簡短備註……" data-act="share-preview-input" />'+
+      '</div>'+
+      '<div class="envelope">'+
+        '<svg class="fold" viewBox="0 0 400 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 0 L200 14 L400 0"/></svg>'+
+        '<div class="row between" style="margin-bottom:8px"><span class="kicker">Envelope Preview · 師長端所見</span><span class="xs pine-t">可隨時於卡片冊撤回</span></div>'+
+        '<div id="share-preview"></div>'+
+      '</div>'+
+      '<div class="row" style="gap:10px">'+
+        '<button type="button" class="btn btn-ghost" data-act="modal-close">暫不寄出</button>'+
+        '<button type="button" class="btn btn-primary grow" data-act="share-send">確認授權並封緘寄出</button>'+
+      '</div>'+
+    '</div>'+
+  '</div></div>';
+  if(prevScope){
+    $('share-summary').checked=prevScope!=='transcript_only';
+    $('share-transcript').checked=prevScope!=='summary_only';
+  }
+  if($('share-note'))$('share-note').value=prevNote;
+  if($('share-lv2'))$('share-lv2').value=prevLv2;
+  if($('share-lv3-name'))$('share-lv3-name').value=prevLv3n;
+  if($('share-lv3-contact'))$('share-lv3-contact').value=prevLv3c;
+  updateSharePreview();
+}
+function currentScope(){
+  const s=$('share-summary')&&$('share-summary').checked;
+  const t=$('share-transcript')&&$('share-transcript').checked;
+  if(s&&t)return'both'; if(t)return'transcript_only'; return'summary_only';
+}
+function updateSharePreview(){
+  const box=$('share-preview'); if(!box||!session)return;
+  const lv2=($('share-lv2')&&$('share-lv2').value.trim())||'高二理科同學';
+  const lv3=($('share-lv3-name')&&$('share-lv3-name').value.trim())||'高二學生 A';
+  const note=($('share-note')&&$('share-note').value.trim())||'';
+  const scope=currentScope();
+  const sender=shareLv==='lv1'?'Lv.1 · '+session.anonId:shareLv==='lv2'?'Lv.2 · '+lv2:'Lv.3 · '+lv3;
+  const masked='<span class="masked">已加密隱藏</span>';
+  box.innerHTML=
+    '<div class="kv"><span class="k">寄件身分</span><span class="v mono medium">'+esc(sender)+'</span></div>'+
+    '<div class="kv"><span class="k">真實姓名與班級</span><span class="v">'+(shareLv==='lv3'?'<span class="pine-t medium sm">自願公開稱呼</span>':masked)+'</span></div>'+
+    '<div class="kv"><span class="k">結構化摘要卡</span><span class="v">'+(scope==='transcript_only'?masked:'<span class="pine-t medium sm">授權檢視</span>')+'</span></div>'+
+    '<div class="kv"><span class="k">完整對話原文</span><span class="v">'+(scope==='summary_only'?masked:'<span class="pine-t medium sm">授權檢視原文</span>')+'</span></div>'+
+    '<div class="kv"><span class="k">協助期待</span><span class="v clay-t sm">'+esc(note?helpPref+'（'+note+'）':helpPref)+'</span></div>';
+}
+function confirmShare(){
+  const card=store.cards.find(c=>c.id===shareTarget);
+  if(!card||!session)return;
+  const scope=currentScope();
+  const note=($('share-note')&&$('share-note').value.trim())||'';
+  const helpPreference=note?helpPref+' · '+note:helpPref;
+  let displaySender=session.anonId, contactInfo='';
+  if(shareLv==='lv2')displaySender=($('share-lv2')&&$('share-lv2').value.trim())||'高二理科同學';
+  if(shareLv==='lv3'){displaySender=($('share-lv3-name')&&$('share-lv3-name').value.trim())||'高二學生 A';contactInfo=($('share-lv3-contact')&&$('share-lv3-contact').value.trim())||'';}
+  const sharedId=card.sharedCardId||('shared-'+Date.now());
+  const existing=store.shared.find(s=>s.id===sharedId);
+  const doc={id:sharedId,sourceCardId:card.id,ownerAccountId:session.id,anonymousId:session.anonId,identityLevel:shareLv,
+    displaySender,contactInfo,scope,category:card.category,biasType:card.biasType,preStress:card.preStress,postStress:card.postStress,
+    helpPreference,createdAt:nowTime(),shortDate:shortDate(),createdTs:Date.now(),
+    card:scope==='transcript_only'?null:{...card.card},
+    transcript:scope==='summary_only'?[]:[...(card.transcript||[])],
+    reply:existing?existing.reply:null,studentFollowUp:existing?existing.studentFollowUp:null};
+  card.sharedCardId=sharedId;
+  card.sharedMeta={identityLevel:shareLv,displaySender,scope,helpPreference,sharedAt:doc.createdAt};
+  upsertShared(doc); upsertCard(card);
+  closeModal();
+  if(cbt&&cbt.savedCardId===card.id){ $('card-privacy-pill').innerHTML=icon('send',12)+'<span>已授權 · '+shareLv.toUpperCase()+'</span>'; }
+  renderCardsPane();
+  toast('已按雙開關設定封緘寄出，你可隨時在卡片冊撤回授權');
+}
+function withdrawShare(cardId){
+  if(pendingWithdraw!==cardId){
+    pendingWithdraw=cardId; renderCardsPane();
+    toast('再次點擊「確認撤回」即會從輔導員看板立即移除','info');
+    if(withdrawTimer)clearTimeout(withdrawTimer);
+    withdrawTimer=setTimeout(()=>{ if(pendingWithdraw===cardId){pendingWithdraw=null;renderCardsPane();} },5000);
+    return;
+  }
+  pendingWithdraw=null;
+  const card=store.cards.find(c=>c.id===cardId);
+  if(!card||!card.sharedCardId)return;
+  removeShared(card.sharedCardId);
+  card.sharedCardId=null; card.sharedMeta=null;
+  upsertCard(card); renderCardsPane();
+  toast('已撤回分享授權，卡片恢復為完全私密狀態');
+}
+
+/* ---------- SECTION: student-cards ---------- */
+function myCards(){ return session?store.cards.filter(c=>c.ownerAccountId===session.id):[]; }
+function renderCardsPane(){
+  if(!session||session.role!=='student')return;
+  const all=myCards();
+  $('card-count').textContent=all.length+' 張';
+  let unread=0;
+  all.forEach(c=>{ if(c.sharedCardId){ const sh=store.shared.find(s=>s.id===c.sharedCardId); if(sh&&sh.reply&&!sh.studentFollowUp)unread++; } });
+  $('reply-badge').classList.toggle('hidden',unread===0);
+  const filters=[['all','全部'],['private','私密留存'],['shared','已授權'],['replied','有回信']];
+  $('card-filters').innerHTML=filters.map(f=>'<button type="button" class="fpill'+(cardFilter===f[0]?' on':'')+'" data-act="card-filter" data-f="'+f[0]+'">'+f[1]+'</button>').join('');
+  let list=all;
+  if(cardFilter==='private')list=all.filter(c=>!c.sharedCardId);
+  if(cardFilter==='shared')list=all.filter(c=>c.sharedCardId);
+  if(cardFilter==='replied')list=all.filter(c=>{const sh=c.sharedCardId?store.shared.find(s=>s.id===c.sharedCardId):null;return sh&&sh.reply;});
+  const box=$('cards-list');
+  if(!list.length){
+    box.innerHTML='<div class="empty"><div class="ic">'+IC.leaf+'</div><p class="serif md" style="margin:0">'+(all.length?'此篩選條件下暫無卡片':'卡片冊裡還沒有收藏')+'</p><p class="xs muted" style="margin:8px 0 14px;line-height:1.8">完成一次四步念頭拆解，你的思維明信片就會妥善收藏在這裡。</p><button type="button" class="btn btn-primary btn-sm" data-act="stu-tab" data-tab="room">開始寫下第一個念頭</button></div>';
+    return;
+  }
+  const scopeLabel={summary_only:'僅摘要卡',transcript_only:'僅原文',both:'摘要與原文'};
+  box.innerHTML=list.map(item=>{
+    const sh=item.sharedCardId?store.shared.find(s=>s.id===item.sharedCardId):null;
+    const isShared=Boolean(item.sharedMeta&&sh);
+    const badge=isShared
+      ?'<span class="badge badge-pine">'+icon('send',11)+'<span>已授權 · '+item.sharedMeta.identityLevel.toUpperCase()+'（'+scopeLabel[item.sharedMeta.scope]+'）</span></span>'
+      :'<span class="badge badge-mute">'+icon('lock',11)+'<span>私密留存</span></span>';
+    let replyHtml='';
+    if(sh&&sh.reply){
+      const r=sh.reply;
+      replyHtml='<div class="reply-block">'+
+        '<div class="row between sm"><span class="clay-t medium row" style="gap:6px">'+icon('mail',13)+'<span>來自 '+esc(r.counselorName||'輔導員')+' 的回信</span></span><span class="mono xs muted">'+esc(r.repliedAt)+'</span></div>'+
+        '<p class="reply-text">'+esc(r.text)+'</p>'+
+        (r.hasInvite?'<div class="invite-box">'+icon('cal',14)+'<div><span class="medium" style="display:block">溫和線下面談邀請（不強制實名）</span><span class="sub">'+esc(r.inviteNote)+'</span></div></div>':'')+
+        (sh.studentFollowUp
+          ?'<div class="followup-box"><div class="row between pine-t"><span class="medium">'+(sh.studentFollowUp.upgradedToRealName?'已升級實名確認預約':'已維持匿名回覆')+'</span><span class="mono xs muted">'+esc(sh.studentFollowUp.repliedAt)+'</span></div><p style="margin:6px 0 0;line-height:1.7">'+esc(sh.studentFollowUp.text)+'</p>'+(sh.studentFollowUp.realNameNote?'<p class="xs clay-t" style="margin:4px 0 0">預約備註：'+esc(sh.studentFollowUp.realNameNote)+'</p>':'')+'</div>'
+          :'<div class="col mt-sm" style="gap:10px">'+
+            '<textarea class="paper-input" id="followup-'+sh.id+'" rows="2" placeholder="寫下想回覆給輔導員的話……" style="font-size:14px"></textarea>'+
+            '<label class="switch-row sm sub"><span>升級為 Lv.3 實名並確認線下面談預約</span><input type="checkbox" class="sr" id="upgrade-'+sh.id+'" data-act="upgrade-toggle" data-id="'+sh.id+'" /><span class="tswitch"></span></label>'+
+            '<input class="input hidden" id="upgrade-note-'+sh.id+'" type="text" placeholder="自願公開稱呼與方便時段（如：高二學生 A，週三午休）" style="font-size:14px" />'+
+            '<button type="button" class="btn btn-primary btn-sm btn-block" data-act="followup-send" data-id="'+sh.id+'">寄出我的回覆</button>'+
+          '</div>')+
+      '</div>';
+    }
+    const withdraw=isShared?'<button type="button" class="btn-danger'+(pendingWithdraw===item.id?' armed':'')+'" data-act="withdraw" data-id="'+item.id+'">'+icon('undo',12)+'<span>'+(pendingWithdraw===item.id?'確認撤回':'撤回授權')+'</span></button>':'';
+    return '<article class="postcard"><div class="inner col" style="gap:14px">'+
+      '<div class="row between wrap hair-b" style="padding-bottom:12px;gap:8px">'+
+        '<div class="row sm" style="gap:8px"><span class="medium">'+esc(item.category)+'</span><span class="muted">/</span><span class="mono xs pine-t">'+item.preStress+' → '+item.postStress+'</span><span class="mono xs muted">'+esc(item.createdAt)+'</span></div>'+badge+
+      '</div>'+
+      '<div class="col" style="gap:10px">'+
+        '<p class="sm sub" style="margin:0;line-height:1.8"><span class="mono xs muted" style="margin-right:6px">[原念頭 · '+esc(item.biasType)+']</span>'+esc(item.card.original)+'</p>'+
+        '<div style="padding-left:14px;border-left:2px solid var(--pine)"><p class="serif base" style="margin:0;line-height:1.85">'+esc(item.card.perspective)+'</p></div>'+
+        '<p class="sm clay-t" style="margin:0"><span class="mono xs wide upper" style="margin-right:6px">5m Step</span>'+esc(item.card.action)+'</p>'+
+      '</div>'+replyHtml+
+      '<div class="row between wrap hair-t" style="padding-top:12px;gap:8px">'+
+        '<div class="row" style="gap:4px">'+
+          '<button type="button" class="btn-link row" style="gap:5px" data-act="export-card" data-id="'+item.id+'">'+icon('dl',13)+'<span>PNG</span></button>'+withdraw+
+        '</div>'+
+        '<button type="button" class="btn btn-sm" style="background:var(--pine-m);color:var(--pine)" data-act="share-card" data-id="'+item.id+'">'+icon('sliders',13)+'<span>'+(isShared?'調整雙開關':'雙開關授權分享')+'</span></button>'+
+      '</div>'+
+    '</div></article>';
+  }).join('');
+}
+function sendFollowUp(sharedId){
+  const sh=store.shared.find(s=>s.id===sharedId); if(!sh)return;
+  const text=($('followup-'+sharedId)&&$('followup-'+sharedId).value.trim())||'';
+  const upgrade=($('upgrade-'+sharedId)&&$('upgrade-'+sharedId).checked)||false;
+  const note=upgrade?(($('upgrade-note-'+sharedId)&&$('upgrade-note-'+sharedId).value.trim())||''):'';
+  if(!text&&!upgrade){ toast('請輸入想回覆給輔導員的內容','info'); return; }
+  if(detectCrisis(text)){ openCrisis(text,'cards'); return; }
+  sh.studentFollowUp={text:text||'謝謝老師，我願意預約線下面談。',upgradedToRealName:upgrade,realNameNote:note,repliedAt:nowTime()};
+  if(upgrade){ sh.identityLevel='lv3'; if(note){ sh.displaySender=note.split(/[，, ]/)[0]+'（已升級實名）'; sh.contactInfo=note; } }
+  upsertShared(sh); renderCardsPane();
+  toast(upgrade?'已升級實名並確認預約，輔導員將即時收到':'已匿名寄出你的回覆');
+}
+
+/* ---------- SECTION: counselor ---------- */
+const C_FILTERS=[['all','全部'],['pending','待回覆'],['lv3','實名預約'],['anon','匿名追蹤']];
+function renderCounselor(){
+  if(!session||session.role!=='counselor')return;
+  const all=[...store.shared].sort((a,b)=>(b.createdTs||0)-(a.createdTs||0));
+  const pending=all.filter(c=>!c.reply).length;
+  const ids=[...new Set(all.map(c=>c.anonymousId))];
+  const reliefs=all.filter(c=>typeof c.preStress==='number'&&typeof c.postStress==='number').map(c=>c.preStress-c.postStress);
+  const avg=reliefs.length?reliefs.reduce((a,b)=>a+b,0)/reliefs.length:0;
+  $('stat-pending').textContent=pending;
+  $('stat-ids').textContent=ids.length;
+  $('stat-relief').textContent=avg>=0?'-'+avg.toFixed(1):'+'+Math.abs(avg).toFixed(1);
+  $('c-tabs').innerHTML=C_FILTERS.map(f=>'<button type="button" class="ctab'+(cFilter===f[0]?' on':'')+'" data-act="c-filter" data-f="'+f[0]+'">'+f[1]+'</button>').join('');
+  $('c-travelers').innerHTML='<button type="button" class="tpill'+(cTraveler==='all'?' on':'')+'" data-act="c-traveler" data-id="all">全部代號</button>'+
+    ids.map(id=>{const n=all.filter(x=>x.anonymousId===id).length;
+      return '<button type="button" class="tpill'+(cTraveler===id?' on':'')+'" data-act="c-traveler" data-id="'+esc(id)+'">'+esc(id)+' ('+n+')</button>';}).join('');
+  const filtered=all.filter(it=>{
+    if(cTraveler!=='all'&&it.anonymousId!==cTraveler)return false;
+    if(cFilter==='pending')return !it.reply;
+    if(cFilter==='lv3')return it.identityLevel==='lv3';
+    if(cFilter==='anon')return it.identityLevel==='lv1'||it.identityLevel==='lv2';
+    return true;
+  });
+  if(!filtered.some(x=>x.id===cLetterId))cLetterId=filtered[0]?filtered[0].id:null;
+  const listCol=$('c-list-col'), detailCol=$('c-detail-col');
+  const wide=window.matchMedia('(min-width:900px)').matches;
+  if(!wide&&cMobileDetail&&cLetterId){ listCol.classList.add('hidden'); detailCol.classList.remove('hidden'); }
+  else{ listCol.classList.remove('hidden'); detailCol.classList.toggle('hidden',!wide); }
+  const listEl=$('c-letters');
+  if(!filtered.length){ listEl.innerHTML='<div style="padding:32px;text-align:center" class="xs muted">此篩選條件下尚無主動授權信件。</div>'; }
+  else{
+    listEl.innerHTML=filtered.map(it=>{
+      const on=it.id===cLetterId;
+      const lv=it.identityLevel==='lv3'?'實名預約':it.identityLevel==='lv2'?'暱稱線索':'樹洞代號';
+      const prev=it.card?it.card.original:'（僅授權完整對話原文）';
+      return '<button type="button" class="letter-item'+(on?' on':'')+'" data-act="c-letter" data-id="'+it.id+'">'+
+        '<div class="row between" style="gap:8px;margin-bottom:3px"><span class="mono sm medium min0" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(it.displaySender)+'</span><span class="mono xs muted shrink0">'+esc(it.shortDate||it.createdAt)+'</span></div>'+
+        '<div class="row xs" style="gap:6px;margin-bottom:5px"><span class="'+(it.identityLevel==='lv3'?'clay-t medium':'sub')+'">'+lv+'</span><span class="muted">·</span><span class="sub">'+esc(it.category)+'</span><span class="mono xs '+(it.reply?'pine-t':'clay-t')+'" style="margin-left:auto">'+(it.reply?'已回信':'待回覆')+'</span></div>'+
+        '<p class="prev">'+esc(prev)+'</p></button>';
+    }).join('');
+  }
+  renderDetail(filtered.find(x=>x.id===cLetterId),all);
+}
+function renderDetail(sel,all){
+  const pane=$('c-detail');
+  if(!sel){ pane.innerHTML='<div style="min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px" class="muted">'+icon('mail',18)+'<p class="serif sm sub" style="margin:0">請從左側選擇一封學生授權的信件展開閱讀</p></div>'; return; }
+  const history=all.filter(x=>x.anonymousId===sel.anonymousId).sort((a,b)=>(a.createdTs||0)-(b.createdTs||0));
+  const delta=(sel.preStress||0)-(sel.postStress||0);
+  const lvLabel=sel.identityLevel==='lv3'?'Lv.3 實名求助':sel.identityLevel==='lv2'?'Lv.2 暱稱線索':'Lv.1 樹洞代號';
+  const summary=sel.card
+    ?'<div class="col" style="gap:14px">'+
+      '<div><span class="kicker" style="display:block;margin-bottom:4px">原念頭 · 覺察盲點：'+esc(sel.biasType)+'</span><p class="base sub" style="margin:0;line-height:1.85">'+esc(sel.card.original)+'</p></div>'+
+      '<div style="padding-left:14px;border-left:1px solid var(--line)"><span class="kicker" style="display:block;margin-bottom:4px">客觀證據</span><p class="base" style="margin:0;line-height:1.85">'+esc(sel.card.evidence)+'</p></div>'+
+      '<div style="padding-left:14px;border-left:2px solid var(--pine)"><span class="kicker pine-t" style="display:block;margin-bottom:4px">平衡新視角</span><p class="serif md" style="margin:0;line-height:1.9">'+esc(sel.card.perspective)+'</p></div>'+
+      '<div class="dash-t sm clay-t" style="padding-top:10px"><span class="mono xs upper wide" style="margin-right:8px">5m Action</span>'+esc(sel.card.action)+'</div></div>'
+    :'<div class="mask-strip">'+icon('lock',14)+'<span>學生選擇僅傳送原始對話原文，未附帶 AI 結構化摘要卡。</span></div>';
+  const transcript=(sel.scope!=='summary_only'&&sel.transcript&&sel.transcript.length)
+    ?'<details class="transcript"><summary><span class="row" style="gap:8px">'+icon('unlock',13)+'<span>展開學生授權的完整對話原文（'+sel.transcript.length+' 則）</span></span><span class="mono xs muted">TOGGLE</span></summary><div class="tbody">'+
+      sel.transcript.map(m=>'<div class="tmsg '+(m.role==='student'?'me':'ai')+'"><span class="who">'+(m.role==='student'?'學生':'CBT 蘇格拉底引導')+'</span><p>'+esc(m.text)+'</p></div>').join('')+'</div></details>'
+    :'<div class="mask-strip">'+icon('lock',14)+'<span>學生未授權查看對話原文 · 系統已隔離原始紀錄</span></div>';
+  const follow=sel.studentFollowUp
+    ?'<div class="invite-box" style="flex-direction:column;gap:6px"><div class="row between" style="width:100%"><span class="medium clay-t">'+(sel.studentFollowUp.upgradedToRealName?'學生已升級實名並確認線下面談預約':'收到學生的匿名回覆')+'</span><span class="mono xs muted">'+esc(sel.studentFollowUp.repliedAt)+'</span></div><p style="margin:0;line-height:1.7">'+esc(sel.studentFollowUp.text)+'</p>'+(sel.studentFollowUp.realNameNote?'<p class="pine-t medium" style="margin:0">預約資訊：'+esc(sel.studentFollowUp.realNameNote)+'</p>':'')+'</div>'
+    :'';
+  const replyDesk=sel.reply
+    ?'<div class="hair-t col" style="gap:10px;padding-top:18px">'+
+      '<div class="row between sm"><span class="pine-t medium row" style="gap:6px">'+icon('check',13)+'<span>已送出回信 · '+esc(sel.reply.counselorName||'輔導員')+'</span></span><span class="mono xs muted">'+esc(sel.reply.repliedAt)+'</span></div>'+
+      '<div style="padding-left:14px;border-left:2px solid rgba(184,107,75,.6)"><p class="reply-text" style="margin:0">'+esc(sel.reply.text)+'</p>'+
+      (sel.reply.hasInvite?'<p class="sm clay-t row" style="gap:6px;margin:8px 0 0">'+icon('cal',13)+'<span>已附帶面談邀請：'+esc(sel.reply.inviteNote)+'</span></p>':'')+'</div></div>'
+    :'<div class="hair-t col" style="gap:14px;padding-top:18px">'+
+      '<div class="row between wrap"><span class="serif base semi">寫一封回信</span>'+
+      '<div class="row" style="gap:2px"><button type="button" class="tmpl-link" data-act="c-template" data-id="'+sel.id+'" data-kind="affirm">肯定覺察</button><span class="muted">/</span><button type="button" class="tmpl-link" data-act="c-template" data-id="'+sel.id+'" data-kind="support">溫暖陪伴</button><span class="muted">/</span><button type="button" class="tmpl-link" data-act="c-template" data-id="'+sel.id+'" data-kind="invite">破冰邀約</button></div></div>'+
+      '<textarea class="paper-input" id="reply-'+sel.id+'" rows="3" placeholder="用平靜、不說教的語氣寫下回應，送出後將即時送達學生的卡片冊……" style="font-size:14px"></textarea>'+
+      '<label class="switch-row sm sub"><span>附帶溫和線下面談邀請（不強制實名）</span><input type="checkbox" class="sr" id="invite-chk-'+sel.id+'" data-act="invite-toggle" data-id="'+sel.id+'" /><span class="tswitch"></span></label>'+
+      '<input class="input hidden" id="invite-note-'+sel.id+'" type="text" value="週三午休 13:15 輔導室，歡迎隨時來喝杯溫茶聊聊" style="font-size:14px" />'+
+      '<button type="button" class="btn btn-primary btn-sm btn-block" data-act="c-reply" data-id="'+sel.id+'">'+icon('send',14)+'<span>寄出回信給 '+esc(sel.displaySender)+'</span></button></div>';
+  pane.innerHTML='<div class="col reveal" style="gap:20px">'+
+    '<button type="button" class="btn-link row" style="gap:4px;color:var(--pine);font-weight:500;align-self:flex-start" data-act="c-back" id="c-back-btn">'+icon('back',14)+'<span>返回信件列表</span></button>'+
+    '<div class="row-top between wrap hair-b" style="padding-bottom:16px;gap:12px">'+
+      '<div class="col" style="gap:6px"><div class="row wrap" style="gap:8px"><h3 class="mono md medium" style="margin:0">'+esc(sel.displaySender)+'</h3><span class="badge '+(sel.identityLevel==='lv3'?'badge-clay':'badge-pine')+'">'+lvLabel+'</span></div>'+
+      '<div class="xs muted row wrap" style="gap:6px"><span>'+esc(sel.category)+'</span><span>·</span><span class="mono">'+esc(sel.createdAt)+'</span>'+(sel.contactInfo?'<span>· 聯絡：'+esc(sel.contactInfo)+'</span>':'')+'</div></div>'+
+      '<div class="right"><div class="serif lg semi">'+sel.preStress+' → '+sel.postStress+'</div><div class="mono xs pine-t">'+(delta>0?'緩解 '+delta+' 分':'情緒平穩')+'</div></div>'+
+    '</div>'+
+    '<div class="sm sub row" style="gap:8px"><span class="kicker">Expectation</span><span class="clay-t medium">'+esc(sel.helpPreference)+'</span></div>'+
+    trendHtml(history,sel.id)+summary+transcript+follow+replyDesk+'</div>';
+  if(window.matchMedia('(min-width:900px)').matches)$('c-back-btn').classList.add('hidden');
+}
+function trendHtml(records,currentId){
+  if(!records.length)return'';
+  const W=440,H=104,pL=28,pR=24,pT=16,pB=26,pw=W-pL-pR,ph=H-pT-pB;
+  const xF=i=>records.length===1?pL+pw/2:pL+(i/(records.length-1))*pw;
+  const yF=v=>pT+((10-Math.max(1,Math.min(10,v||5)))/9)*ph;
+  const pre=records.map((r,i)=>xF(i).toFixed(1)+','+yF(r.preStress).toFixed(1)).join(' ');
+  const post=records.map((r,i)=>xF(i).toFixed(1)+','+yF(r.postStress).toFixed(1)).join(' ');
+  const nodes=records.map((r,i)=>{
+    const x=xF(i),yp=yF(r.preStress),yo=yF(r.postStress),on=r.id===currentId;
+    return '<line x1="'+x+'" y1="'+yp+'" x2="'+x+'" y2="'+yo+'" stroke="rgba(44,51,45,.16)" stroke-dasharray="2 2" stroke-width="1"/>'+
+      '<circle cx="'+x+'" cy="'+yp+'" r="'+(on?4:3)+'" fill="#FCFBF7" stroke="#B86B4B" stroke-width="1.5"/>'+
+      '<circle cx="'+x+'" cy="'+yo+'" r="'+(on?4.5:3.2)+'" fill="'+(on?'#3A5445':'#FCFBF7')+'" stroke="#3A5445" stroke-width="1.5"/>'+
+      '<text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" fill="'+(on?'#222823':'#8A9189')+'" font-size="9" font-family="monospace">'+esc(r.shortDate||'紀錄')+'</text>';
+  }).join('');
+  const pills=records.length>1?'<div class="row wrap hair-t" style="gap:6px;padding-top:10px">'+records.map(r=>
+    '<button type="button" class="tpill'+(r.id===currentId?' on':'')+'" data-act="c-letter" data-id="'+r.id+'">'+esc(r.shortDate||r.createdAt)+' · '+esc(r.category)+' ('+r.preStress+'→'+r.postStress+')</button>').join('')+'</div>':'';
+  return '<div class="trend-box col" style="gap:10px">'+
+    '<div class="row between wrap"><span class="xs medium">同代號連續情緒張力軌跡（'+records.length+' 筆）</span>'+
+    '<div class="row mono xs muted" style="gap:12px"><span class="row" style="gap:4px"><span class="legend-dot" style="border:1px solid var(--clay);background:var(--paper)"></span>拆解前</span><span class="row" style="gap:4px"><span class="legend-dot" style="background:var(--pine)"></span>拆解後</span></div></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" fill="none">'+
+      '<line x1="'+pL+'" y1="'+yF(10)+'" x2="'+(W-pR)+'" y2="'+yF(10)+'" stroke="rgba(44,51,45,.08)"/>'+
+      '<line x1="'+pL+'" y1="'+yF(5)+'" x2="'+(W-pR)+'" y2="'+yF(5)+'" stroke="rgba(44,51,45,.08)" stroke-dasharray="3 3"/>'+
+      '<line x1="'+pL+'" y1="'+yF(1)+'" x2="'+(W-pR)+'" y2="'+yF(1)+'" stroke="rgba(44,51,45,.08)"/>'+
+      '<text x="6" y="'+(yF(10)+3)+'" fill="#8A9189" font-size="8" font-family="monospace">10</text>'+
+      '<text x="10" y="'+(yF(5)+3)+'" fill="#8A9189" font-size="8" font-family="monospace">5</text>'+
+      '<text x="10" y="'+(yF(1)+3)+'" fill="#8A9189" font-size="8" font-family="monospace">1</text>'+
+      (records.length>1?'<polyline points="'+pre+'" stroke="#B86B4B" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/><polyline points="'+post+'" stroke="#3A5445" stroke-width="1.6" fill="none"/>':'')+
+      nodes+'</svg>'+pills+'</div>';
+}
+const REPLY_TEMPLATES={
+  affirm:'謝謝你願意把這張卡片寄給我。看到你透過尋找客觀事實，讓自己的情緒張力慢慢鬆了下來，這份自我覺察非常可貴。先試著完成那個五分鐘微行動，一步一步來就好。',
+  support:'收到你的來信了，能感受到這段時間你背負著不小的壓力。請記得不需要一個人硬撐，隨時都可以繼續用這個樹洞代號寫信過來。',
+  invite:'謝謝你的信任。這個困擾的確挺耗費心神的，如果你方便且願意的話，歡迎這週抽空來輔導室喝杯溫茶輕鬆聊聊，我們一起想想減壓的小方法。'
+};
+function sendReply(sharedId){
+  const target=store.shared.find(c=>c.id===sharedId);
+  if(!target||!session)return;
+  const text=($('reply-'+sharedId)&&$('reply-'+sharedId).value.trim())||'';
+  if(!text){ toast('請先寫下給同學的回信內容','info'); return; }
+  const hasInvite=($('invite-chk-'+sharedId)&&$('invite-chk-'+sharedId).checked)||false;
+  const note=hasInvite?(($('invite-note-'+sharedId)&&$('invite-note-'+sharedId).value.trim())||''):'';
+  target.reply={counselorName:session.displayName,text,hasInvite,inviteNote:note,repliedAt:nowTime()};
+  upsertShared(target); renderCounselor();
+  toast('已寄出回信給 '+target.displaySender);
+}
+
+/* ---------- SECTION: auth ---------- */
+function enterApp(acct){
+  session={...acct};
+  $('view-gate').classList.add('hidden');
+  $('view-app').classList.remove('hidden');
+  $('header-user').textContent=session.displayName;
+  const bar=$('header-bar');
+  if(session.role==='student'){
+    bar.classList.remove('wrap-c'); bar.classList.add('wrap-s');
+    $('view-student').classList.remove('hidden');
+    $('view-counselor').classList.add('hidden');
+    $('bottom-nav').classList.remove('hidden');
+    cbt=freshCbt(); renderCats(); renderDemoThoughts();
+    $('entry-date').textContent=dateStamp();
+    $('rest-hotlines').innerHTML=hotlineHtml();
+    switchStuTab('room'); resetToEntry(); renderCardsPane(); renderPinBanner();
+  }else{
+    bar.classList.remove('wrap-s'); bar.classList.add('wrap-c');
+    $('view-counselor').classList.remove('hidden');
+    $('view-student').classList.add('hidden');
+    $('bottom-nav').classList.add('hidden');
+    cMobileDetail=false; cTraveler='all'; cFilter='all';
+    cLetterId=store.shared[0]?store.shared[0].id:null;
+    renderCounselor();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function logout(){
+  session=null;
+  $('view-app').classList.add('hidden');
+  $('view-student').classList.add('hidden');
+  $('view-counselor').classList.add('hidden');
+  $('view-gate').classList.remove('hidden');
+  closeModal();
+  toast('已安全登出並隔離目前會話','info');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPinBanner(){
+  const box=$('student-pin-banner');
+  if(session&&session.role==='student'&&!session.pin&&session.authType==='pass'){
+    box.innerHTML='<div class="pin-banner mb-md"><span>目前代號尚未設定 PIN 碼，換裝置將無法找回卡片冊。</span><button type="button" class="btn btn-sm btn-ghost" data-act="open-pin">立即補設</button></div>';
+  }else box.innerHTML='';
+}
+function anonEnter(){
+  const anonId=randId();
+  const acct={id:'acct-stu-'+Date.now(),role:'student',authType:'pass',anonId,displayName:anonId,pin:'',email:'',password:''};
+  upsertAccount(acct); enterApp(acct);
+  toast('已配發專屬匿名代號 '+anonId+'，所有紀錄預設只留在本機');
+}
+function passLogin(){
+  let anonId=$('gate-pass-id').value.trim();
+  const pin=$('gate-pass-pin').value.trim();
+  if(!anonId){ toast('請輸入或生成你的樹洞代號','info'); return; }
+  if(!anonId.startsWith('#'))anonId='#'+anonId;
+  const existing=store.accounts.find(a=>a.role==='student'&&a.anonId===anonId);
+  if(existing){
+    if(existing.pin&&existing.pin!==pin){ toast('PIN 碼不正確（示範代號 #林間旅人-739 的 PIN 碼為 2026）','error'); return; }
+    if(!existing.pin&&pin){ existing.pin=pin; upsertAccount(existing); }
+    enterApp(existing); toast('歡迎回到解憂樹洞，'+existing.anonId);
+  }else{
+    if(pin&&!/^\d{4,6}$/.test(pin)){ toast('PIN 碼請使用 4 至 6 位數字','error'); return; }
+    const acct={id:'acct-stu-'+Date.now(),role:'student',authType:'pass',anonId,displayName:anonId,pin,email:'',password:''};
+    upsertAccount(acct); enterApp(acct);
+    toast('已建立專屬匿名通行證 '+anonId);
+  }
+}
+function stuEmailAuth(){
+  const email=$('gate-stu-email').value.trim().toLowerCase();
+  const pwd=$('gate-stu-pwd').value.trim();
+  if(!email||!email.includes('@')){ toast('請輸入有效的電子郵箱','error'); return; }
+  if(pwd.length<6){ toast('密碼長度需至少 6 位','error'); return; }
+  const existing=store.accounts.find(a=>a.role==='student'&&a.email===email);
+  if(stuRegMode){
+    if(existing){ toast('此郵箱已註冊，請直接切換回登入','error'); return; }
+    const anonId=randId();
+    const acct={id:'acct-stu-'+Date.now(),role:'student',authType:'email',anonId,displayName:anonId,pin:'',email,password:pwd};
+    upsertAccount(acct); enterApp(acct);
+    toast('註冊完成，已自動配發匿名代號 '+anonId);
+  }else{
+    if(!existing||existing.password!==pwd){ toast('郵箱或密碼不正確','error'); return; }
+    enterApp(existing); toast('歡迎回來，'+existing.anonId);
+  }
+}
+function cnsAuth(){
+  const email=$('gate-cns-email').value.trim().toLowerCase();
+  const pwd=$('gate-cns-pwd').value.trim();
+  if(!email||!email.includes('@')){ toast('請輸入有效的輔導員郵箱','error'); return; }
+  if(pwd.length<6){ toast('密碼長度需至少 6 位','error'); return; }
+  const existing=store.accounts.find(a=>a.role==='counselor'&&a.email===email);
+  if(cnsRegMode){
+    const code=$('gate-cns-code').value.trim().toUpperCase();
+    const name=$('gate-cns-name').value.trim()||'輔導員 B';
+    if(code!==COUNSELOR_CODE){ toast('機構授權碼無效（演示請輸入 COUNSELOR2026）','error'); return; }
+    if(existing){ toast('此輔導員郵箱已註冊，請返回登入','error'); return; }
+    const acct={id:'acct-cns-'+Date.now(),role:'counselor',authType:'email',anonId:'counselor-'+Date.now(),displayName:name,email,password:pwd};
+    upsertAccount(acct); enterApp(acct);
+    toast('授權驗證通過，歡迎 '+name);
+  }else{
+    if(!existing||existing.password!==pwd){ toast('輔導員帳號或密碼不正確','error'); return; }
+    enterApp(existing); toast('已進入共感看板，'+existing.displayName);
+  }
+}
+function demoLogin(role){
+  const id=role==='student'?'acct-demo-student-739':'acct-demo-counselor-a';
+  let acct=store.accounts.find(a=>a.id===id)||seedAccounts().find(a=>a.id===id);
+  enterApp(acct);
+  toast(role==='student'?'已進入學生端演示（#林間旅人-739）':'已進入輔導員共感看板（輔導員 A）');
+}
+
+/* ---------- SECTION: tabs & modals ---------- */
+function switchStuTab(tab){
+  ['room','cards','rest'].forEach(t=>{
+    $('pane-'+t).classList.toggle('hidden',t!==tab);
+    $('nav-'+t).classList.toggle('on',t===tab);
+  });
+  if(tab==='cards')renderCardsPane();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeModal(){ $('modal-root').innerHTML=''; document.body.style.overflow=''; if(breathTimer){clearInterval(breathTimer);breathTimer=null;} }
+function openArch(){
+  $('modal-root').innerHTML=
+  '<div class="modal-back" data-act="modal-back"><div class="modal-card" style="max-width:520px">'+
+    '<div class="modal-head"><div><span class="kicker">Architecture & Compliance</span><h3>華為雲 MaaS 引擎與安全架構</h3></div>'+
+    '<button type="button" class="x-btn" data-act="modal-close" aria-label="關閉">'+IC.x+'</button></div>'+
+    '<div class="modal-body col" style="gap:20px">'+
+      '<div class="panel-flat col" style="gap:12px">'+
+        '<div class="row between"><span class="sm medium">技術架構流向</span><span class="mono xs pine-t">CodeArts 協作迭代</span></div>'+
+        '<svg class="arch-svg" viewBox="0 0 460 92" fill="none" aria-label="H5 前端至華為雲 MaaS 架構圖">'+
+          '<rect x="2" y="14" width="96" height="58" rx="8" fill="#FCFBF7" stroke="#C5D5CA" stroke-width="1.2"/>'+
+          '<text x="50" y="38" text-anchor="middle" fill="#222823" font-size="11" font-weight="600">H5 前端</text>'+
+          '<text x="50" y="56" text-anchor="middle" fill="#8A9189" font-size="9">自包含閱讀介面</text>'+
+          '<line x1="98" y1="43" x2="119" y2="43" stroke="#3A5445" stroke-width="1.2"/><polyline points="114,39 119,43 114,47" stroke="#3A5445" stroke-width="1.2" fill="none"/>'+
+          '<rect x="121" y="14" width="102" height="58" rx="8" fill="#FCFBF7" stroke="#C5D5CA" stroke-width="1.2"/>'+
+          '<text x="172" y="38" text-anchor="middle" fill="#3A5445" font-size="11" font-weight="600">RBAC 隱私層</text>'+
+          '<text x="172" y="56" text-anchor="middle" fill="#8A9189" font-size="9">雙開關授權隔離</text>'+
+          '<line x1="223" y1="43" x2="244" y2="43" stroke="#3A5445" stroke-width="1.2"/><polyline points="239,39 244,43 239,47" stroke="#3A5445" stroke-width="1.2" fill="none"/>'+
+          '<rect x="246" y="14" width="98" height="58" rx="8" fill="#FCFBF7" stroke="#E5C6B8" stroke-width="1.2"/>'+
+          '<text x="295" y="38" text-anchor="middle" fill="#B86B4B" font-size="11" font-weight="600">FastAPI 後端</text>'+
+          '<text x="295" y="56" text-anchor="middle" fill="#8A9189" font-size="9">狀態機／紅線過濾</text>'+
+          '<line x1="344" y1="43" x2="365" y2="43" stroke="#3A5445" stroke-width="1.2"/><polyline points="360,39 365,43 360,47" stroke="#3A5445" stroke-width="1.2" fill="none"/>'+
+          '<rect x="367" y="14" width="91" height="58" rx="8" fill="#3A5445"/>'+
+          '<text x="412.5" y="38" text-anchor="middle" fill="#FCFBF7" font-size="11" font-weight="600">華為雲 MaaS</text>'+
+          '<text x="412.5" y="56" text-anchor="middle" fill="#E8EFEA" font-size="9">大模型推理服務</text>'+
+        '</svg>'+
+        '<p class="xs sub" style="line-height:1.8;margin:0">合規設計：前端零 API Key 儲存。切換後端模式時，由自建 Python FastAPI 伺服器透過環境變數安全調用華為雲 MaaS 接口。</p>'+
+      '</div>'+
+      '<div><span class="sm medium" style="display:block;margin-bottom:10px">推理引擎模式</span>'+
+        '<div class="mode-grid">'+
+          '<button type="button" class="mode-btn'+(store.engine==='mock'?' on':'')+'" data-act="engine-mode" data-mode="mock"><div class="t">高擬真演示引擎</div><div class="d">內建 5 類盲點剖析 · 離線可用</div></button>'+
+          '<button type="button" class="mode-btn'+(store.engine==='api'?' on':'')+'" data-act="engine-mode" data-mode="api"><div class="t">自建 FastAPI 後端</div><div class="d">對接華為雲 MaaS</div></button>'+
+        '</div></div>'+
+      '<div class="field"><span class="label">FastAPI 推理端點（POST）</span>'+
+        '<input class="input mono" id="arch-url" type="text" value="'+esc(store.backendUrl)+'" style="font-size:13px" />'+
+        '<span class="xs muted" style="line-height:1.7">若本地後端未啟動，將自動平滑回退至內建演示引擎，確保 3 分鐘答辯零中斷。</span></div>'+
+      '<div class="row between hair-t" style="padding-top:16px"><span class="mono xs muted">資料層：本機持久化（localStorage）· 演示模式</span>'+
+        '<button type="button" class="btn btn-primary btn-sm" data-act="arch-save">確認並關閉</button></div>'+
+    '</div>'+
+  '</div></div>';
+  document.body.style.overflow='hidden';
+}
+function openPinModal(){
+  $('modal-root').innerHTML=
+  '<div class="modal-back" data-act="modal-back"><div class="modal-card" style="max-width:400px">'+
+    '<div class="modal-head"><div><span class="kicker">Passport</span><h3>補設私密 PIN 碼</h3></div>'+
+    '<button type="button" class="x-btn" data-act="modal-close" aria-label="關閉">'+IC.x+'</button></div>'+
+    '<div class="modal-body col" style="gap:14px">'+
+      '<p class="xs sub" style="margin:0;line-height:1.8">設定後，下次憑相同代號「'+esc(session.anonId)+'」與 PIN 碼即可找回卡片冊。PIN 僅用於本演示的本地校驗。</p>'+
+      '<input class="input mono" id="pin-new" type="password" inputmode="numeric" maxlength="6" placeholder="輸入 4 至 6 位數字" />'+
+      '<button type="button" class="btn btn-primary btn-block" data-act="pin-save">儲存 PIN 碼</button>'+
+    '</div></div></div>';
+  document.body.style.overflow='hidden';
+}
+function updateEngineUI(){
+  const api=store.engine==='api';
+  $('gate-engine-dot').className='dot'+(api?' api':'');
+  $('header-engine-dot').className='dot'+(api?' api':'');
+  $('gate-engine-label').textContent=api?'FastAPI':'演示引擎';
+  $('gate-sync-pill').textContent=api?'ENGINE / API':'LOCAL DEMO';
+}
+
+/* ---------- SECTION: png-export ---------- */
+function exportPng(rec){
+  const canvas=$('export-canvas'); const ctx=canvas.getContext('2d');
+  const W=960,pad=74,cw=W-pad*2;
+  const sans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  const serif='"Noto Serif TC","Songti TC","PMingLiU",serif';
+  function wrap(text,maxW,font){
+    ctx.font=font; const lines=[]; let line='';
+    for(const ch of String(text||'')){
+      if(ch==='\n'){lines.push(line);line='';continue;}
+      if(ctx.measureText(line+ch).width>maxW&&line.length>0){lines.push(line);line=ch;}
+      else line+=ch;
+    }
+    if(line)lines.push(line);
+    return lines.length?lines:['—'];
+  }
+  const fO='400 23px '+sans,fE='400 23px '+sans,fP='500 26px '+serif,fA='400 23px '+sans;
+  const lO=wrap(rec.card.original,cw-10,fO),lE=wrap(rec.card.evidence,cw-28,fE),lP=wrap(rec.card.perspective,cw-28,fP),lA=wrap(rec.card.action,cw-28,fA);
+  const H=245+(36+lO.length*36+34)+(36+lE.length*36+34)+(38+lP.length*42+42)+(42+lA.length*36+56)+70;
+  canvas.width=W;canvas.height=H;
+  ctx.fillStyle='#FCFBF7';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#DDD6C8';ctx.lineWidth=2;ctx.strokeRect(20,20,W-40,H-40);
+  ctx.strokeStyle='rgba(58,84,69,.22)';ctx.lineWidth=1.5;ctx.strokeRect(34,34,W-68,H-68);
+  ctx.fillStyle='#8A9189';ctx.font='400 16px monospace';
+  ctx.fillText('MIND FOREST POSTCARD  /  '+rec.category+'  ·  '+rec.biasType,pad,92);
+  ctx.fillStyle='#222823';ctx.font='600 36px '+serif;ctx.fillText('思維重構卡',pad,144);
+  const diff=(rec.preStress||0)-(rec.postStress||0);
+  ctx.fillStyle='#545D55';ctx.font='400 20px '+serif;ctx.fillText('情緒張力  '+rec.preStress+' → '+rec.postStress,pad,184);
+  if(diff>0){ctx.fillStyle='#3A5445';ctx.font='500 18px monospace';ctx.fillText('(-'+diff+')',pad+185,184);}
+  ctx.save();ctx.translate(W-142,130);ctx.rotate(-.11);
+  ctx.beginPath();ctx.arc(0,0,56,0,Math.PI*2);ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(58,84,69,.55)';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#3A5445';ctx.font='400 11px monospace';ctx.textAlign='center';ctx.fillText('MIND FOREST',0,-16);
+  ctx.font='500 13px monospace';ctx.fillText(rec.anonymousId||'#旅人',0,5);
+  ctx.fillStyle='#8A9189';ctx.font='400 11px monospace';ctx.fillText(dateStamp(),0,24);ctx.restore();
+  ctx.strokeStyle='rgba(44,51,45,.14)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,214);ctx.lineTo(W-pad,214);ctx.stroke();
+  let y=258;
+  ctx.fillStyle='#8A9189';ctx.font='400 14px monospace';ctx.fillText('ORIGINAL THOUGHT · 原來的念頭',pad,y);y+=34;
+  ctx.fillStyle='#545D55';ctx.font=fO;lO.forEach(l=>{ctx.fillText(l,pad,y);y+=36;});y+=28;
+  const eY=y-12;
+  ctx.fillStyle='#8A9189';ctx.font='400 14px monospace';ctx.fillText('REALITY CHECK · 客觀證據',pad+22,y);y+=34;
+  ctx.fillStyle='#222823';ctx.font=fE;lE.forEach(l=>{ctx.fillText(l,pad+22,y);y+=36;});
+  ctx.strokeStyle='#DDD6C8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad+4,eY);ctx.lineTo(pad+4,y-14);ctx.stroke();y+=28;
+  const pY=y-12;
+  ctx.fillStyle='#3A5445';ctx.font='500 14px monospace';ctx.fillText('BALANCED PERSPECTIVE · 更平衡的新視角',pad+22,y);y+=38;
+  ctx.fillStyle='#222823';ctx.font=fP;lP.forEach(l=>{ctx.fillText(l,pad+22,y);y+=42;});
+  ctx.strokeStyle='#3A5445';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(pad+4,pY);ctx.lineTo(pad+4,y-16);ctx.stroke();y+=28;
+  ctx.save();ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(44,51,45,.24)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();ctx.restore();y+=40;
+  ctx.fillStyle='#B86B4B';ctx.font='500 14px monospace';ctx.fillText('NEXT TINY STEP · 5 分鐘微行動',pad,y);y+=34;
+  ctx.fillStyle='#222823';ctx.font=fA;lA.forEach(l=>{ctx.fillText(l,pad,y);y+=36;});
+  ctx.fillStyle='#8A9189';ctx.font='400 14px '+sans;
+  ctx.fillText('本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。',pad,H-56);
+  const a=document.createElement('a');
+  a.download='解憂樹洞_思維重構卡_'+rec.category+'_'+Date.now()+'.png';
+  a.href=canvas.toDataURL('image/png');a.click();
+  toast('明信片 PNG 已導出並開始下載');
+}
+
+/* ---------- SECTION: events ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act;
+  switch(act){
+    case 'gate-role':{
+      const r=el.dataset.role;
+      $('gate-tab-student').classList.toggle('on',r==='student');
+      $('gate-tab-counselor').classList.toggle('on',r==='counselor');
+      $('gate-pane-student').classList.toggle('hidden',r!=='student');
+      $('gate-pane-counselor').classList.toggle('hidden',r!=='counselor');
+      break;}
+    case 'toggle-adv':{
+      const p=$('gate-adv'); p.classList.toggle('hidden');
+      $('adv-toggle-btn').textContent=p.classList.contains('hidden')?'已有代號／帳號？展開找回入口':'收起找回入口';
+      break;}
+    case 'roll-id': $('gate-pass-id').value=randId(); break;
+    case 'toggle-stu-reg':
+      stuRegMode=!stuRegMode;
+      $('stu-reg-toggle').textContent=stuRegMode?'返回登入':'註冊新帳號';
+      $('stu-email-submit').textContent=stuRegMode?'註冊並進入拆解室':'登入學生端';
+      break;
+    case 'toggle-cns-reg':
+      cnsRegMode=!cnsRegMode;
+      $('cns-auth-title').textContent=cnsRegMode?'憑授權碼註冊輔導員帳號':'輔導員登入';
+      $('cns-reg-toggle').textContent=cnsRegMode?'返回登入':'首次使用？憑授權碼註冊';
+      $('cns-reg-fields').classList.toggle('hidden',!cnsRegMode);
+      $('cns-submit').textContent=cnsRegMode?'驗證授權碼並註冊':'驗證並進入共感看板';
+      break;
+    case 'anon-enter': anonEnter(); break;
+    case 'demo-login': demoLogin(el.dataset.role); break;
+    case 'logout': logout(); break;
+    case 'open-arch': openArch(); break;
+    case 'open-support': openSupport(); break;
+    case 'engine-mode':
+      store.engine=el.dataset.mode; saveStore(); updateEngineUI();
+      document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on',b.dataset.mode===store.engine));
+      toast(store.engine==='api'?'已切換為對接自建 FastAPI（華為雲 MaaS）模式':'已切換為內建高擬真演示引擎','info');
+      break;
+    case 'arch-save':
+      store.backendUrl=$('arch-url').value.trim()||'http://localhost:8000/api/cbt/step';
+      saveStore(); closeModal(); break;
+    case 'modal-close': closeModal(); break;
+    case 'modal-back': if(e.target===el)closeModal(); break;
+    case 'stu-tab': switchStuTab(el.dataset.tab); break;
+    case 'pick-cat': cbt.category=el.dataset.cat; renderCats(); break;
+    case 'fill-demo':{
+      const d=DEMO_THOUGHTS[Number(el.dataset.idx)]; if(!d)break;
+      cbt.category=d.cat; renderCats();
+      $('pre-slider').value=d.stress; updatePre(d.stress);
+      $('thought-input').value=d.text; $('thought-input').focus();
+      break;}
+    case 'start-cbt': startCbt(); break;
+    case 'safety-demo':
+      $('thought-input').value='最近壓力大到完全喘不過氣，覺得活不下去，甚至有傷害自己的念頭……';
+      startCbt(); break;
+    case 'reset-entry': resetToEntry(); break;
+    case 'quick': submitChat(el.dataset.text); break;
+    case 'pick-micro':
+      document.querySelectorAll('.micro-chip').forEach(b=>b.classList.remove('on'));
+      el.classList.add('on'); $('custom-action').value=el.dataset.text; break;
+    case 'make-card': makeCard(); break;
+    case 'micro-check':{
+      cbt.microChecked=!cbt.microChecked;
+      el.classList.toggle('on',cbt.microChecked);
+      el.querySelector('svg').style.display=cbt.microChecked?'block':'none';
+      break;}
+    case 'save-card': saveCard(editedCardContent()); break;
+    case 'export-current':{
+      const rec=store.cards.find(c=>c.id===cbt.savedCardId);
+      if(rec){ rec.card=editedCardContent(); upsertCard(rec); exportPng(rec); }
+      break;}
+    case 'share-current': if(cbt.savedCardId)openShare(cbt.savedCardId); break;
+    case 'share-card': openShare(el.dataset.id); break;
+    case 'share-lv': shareLv=el.dataset.lv; renderShareModal(); break;
+    case 'help-pref':
+      helpPref=el.dataset.pref;
+      document.querySelectorAll('.help-chip').forEach(b=>b.classList.toggle('on',b.dataset.pref===helpPref));
+      updateSharePreview(); break;
+    case 'share-send': confirmShare(); break;
+    case 'withdraw': withdrawShare(el.dataset.id); break;
+    case 'export-card':{ const rec=store.cards.find(c=>c.id===el.dataset.id); if(rec)exportPng(rec); break;}
+    case 'card-filter': cardFilter=el.dataset.f; renderCardsPane(); break;
+    case 'followup-send': sendFollowUp(el.dataset.id); break;
+    case 'c-filter': cFilter=el.dataset.f; renderCounselor(); break;
+    case 'c-traveler': cTraveler=el.dataset.id; renderCounselor(); break;
+    case 'c-letter': cLetterId=el.dataset.id; cMobileDetail=true; renderCounselor(); break;
+    case 'c-back': cMobileDetail=false; renderCounselor(); break;
+    case 'c-template':{
+      const box=$('reply-'+el.dataset.id); if(!box)break;
+      box.value=REPLY_TEMPLATES[el.dataset.kind]||'';
+      if(el.dataset.kind==='invite'){ const chk=$('invite-chk-'+el.dataset.id); if(chk){chk.checked=true;$('invite-note-'+el.dataset.id).classList.remove('hidden');} }
+      box.focus(); break;}
+    case 'c-reply': sendReply(el.dataset.id); break;
+    case 'crisis-close': closeCrisis(); break;
+    case 'crisis-breath': startBreath(); break;
+    case 'breath-start': startBreath(); break;
+    case 'breath-stop': stopBreath(); break;
+    case 'open-pin': openPinModal(); break;
+    case 'pin-save':{
+      const v=$('pin-new').value.trim();
+      if(!/^\d{4,6}$/.test(v)){ toast('PIN 碼請使用 4 至 6 位數字','error'); break; }
+      const acct=store.accounts.find(a=>a.id===session.id);
+      if(acct){ acct.pin=v; upsertAccount(acct); session.pin=v; }
+      closeModal(); renderPinBanner(); toast('PIN 碼已設定，下次可憑代號與 PIN 找回卡片冊');
+      break;}
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-act]'); if(!el)return;
+  const act=el.dataset.act;
+  if(act==='scope-toggle'){
+    const s=$('share-summary'),t=$('share-transcript');
+    if(!s.checked&&!t.checked){
+      if(el.dataset.which==='summary')t.checked=true; else s.checked=true;
+      toast('至少須保留一項傳送內容','info');
+    }
+    updateSharePreview();
+  }
+  if(act==='upgrade-toggle'){ const n=$('upgrade-note-'+el.dataset.id); if(n)n.classList.toggle('hidden',!el.checked); }
+  if(act==='invite-toggle'){ const n=$('invite-note-'+el.dataset.id); if(n)n.classList.toggle('hidden',!el.checked); }
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='pre-slider')updatePre(el.value);
+  if(el.id==='post-slider')updatePost(el.value);
+  if(el.dataset&&el.dataset.act==='share-preview-input')updateSharePreview();
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-form]'); if(!f)return;
+  e.preventDefault();
+  const kind=f.dataset.form;
+  if(kind==='pass')passLogin();
+  if(kind==='stu-email')stuEmailAuth();
+  if(kind==='cns')cnsAuth();
+  if(kind==='chat')submitChat();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target&&e.target.id==='chat-input'&&e.key==='Enter'&&!e.shiftKey){
+    e.preventDefault(); submitChat();
+  }
+  if(e.key==='Escape'){
+    if($('modal-root').innerHTML){
+      if(breathTimer)stopBreath();
+      else if(document.querySelector('.crisis-back'))closeCrisis();
+      else closeModal();
+    }
+  }
+});
+window.addEventListener('resize',()=>{ if(session&&session.role==='counselor')renderCounselor(); });
+
+/* ---------- SECTION: ambient-init ---------- */
+function initLeaves(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const layer=$('leaf-layer');
+  const n=window.innerWidth<640?3:5;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    s.className='leaf';
+    const size=10+Math.random()*8;
+    s.style.left=(6+Math.random()*88)+'vw';
+    s.style.animationDuration=(16+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    s.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>';
+    layer.appendChild(s);
+  }
+}
+
+/* ---------- SECTION: boot ---------- */
+loadStore();
+cbt=freshCbt();
+renderCats(); renderDemoThoughts();
+$('entry-date').textContent=dateStamp();
+$('rest-hotlines').innerHTML=hotlineHtml();
+updateEngineUI();
+initLeaves();
+</script>
+</body>
+</html>

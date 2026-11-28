@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="解憂樹洞 —— 為中學生設計的私密 CBT 情緒梳理空間，把混亂的念頭拆成可以呼吸的句子。">
+
+<meta name="theme-color" content="#F4F1E8">
+
+<meta property="og:title" content="解憂樹洞">
+
+<meta property="og:description" content="用四個溫和的 CBT 步驟，把「我一定完了」拆成「我現在可以先做什麼」。匿名可用，分享可撤回。">
+
+<meta property="og:type" content="website">
+
+<title>解憂樹洞</title>
+
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+<link rel="stylesheet" href="/assets/style.css?v=6.0">
+
+</head>
+
+<body>
+
+
+
+<!-- SECTION: ambient -->
+
+<div class="forest" aria-hidden="true">
+
+  <svg fill="none" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+
+    <path d="M0 210 Q 180 150 360 195 T 720 185 T 1200 200 V300 H0 Z" fill="#E4EDE5" opacity=".55"></path>
+
+    <path d="M0 250 Q 240 200 480 235 T 960 228 T 1200 245 V300 H0 Z" fill="#D8E4DA" opacity=".6"></path>
+
+    <g fill="#C2D3C4" opacity=".55">
+
+      <path d="M90 258 l16-46 16 46 z M98 232 l8-26 8 26 z"></path>
+
+      <path d="M150 262 l13-38 13 38 z M156 240 l7-22 7 22 z"></path>
+
+      <path d="M1030 256 l17-50 17 50 z M1039 228 l8-27 8 27 z"></path>
+
+      <path d="M1105 262 l12-36 12 36 z"></path>
+
+      <path d="M560 268 l11-32 11 32 z"></path>
+
+    </g>
+
+    <g stroke="#9FB8A8" stroke-width="1.4" stroke-linecap="round" opacity=".5">
+
+      <path d="M240 268 C 262 246, 288 232, 322 220"></path>
+
+      <path d="M270 250 C 266 236, 274 226, 286 224 C 285 236, 279 245, 270 250 Z"></path>
+
+      <path d="M880 266 C 858 246, 836 236, 806 228"></path>
+
+      <path d="M852 250 C 856 236, 848 226, 836 224 C 837 236, 843 245, 852 250 Z"></path>
+
+    </g>
+
+  </svg>
+
+</div>
+
+<div id="leaf-layer" aria-hidden="true"></div>
+
+<div class="grain" aria-hidden="true"></div>
+
+
+
+<div id="toast-root" aria-live="polite"></div>
+
+<div id="modal-root"></div>
+
+
+
+<!-- =========================================================================
+
+     SECTION: view-gate · 森間入口
+
+     ========================================================================= -->
+
+<section id="view-gate">
+
+  <div class="gate-inner gate-shell reveal">
+
+
+
+    <div class="gate-intro">
+
+      <svg class="gate-art" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 150 96">
+
+        <path d="M12 82 C 40 64, 70 44, 128 14"></path>
+
+        <path d="M46 60 C 40 42, 50 26, 68 24 C 67 42, 58 54, 46 60 Z"></path>
+
+        <path d="M72 46 C 80 28, 98 20, 116 21 C 109 38, 92 46, 72 46 Z"></path>
+
+        <path d="M32 70 C 50 67, 64 70, 78 60 C 62 56, 48 60, 32 70 Z"></path>
+
+        <path d="M90 34 C 104 38, 120 36, 136 26" stroke-dasharray="2 3"></path>
+
+        <circle cx="132" cy="18" r="2.4" fill="currentColor" stroke="none" opacity=".55"></circle>
+
+      </svg>
+
+
+
+      <div class="gate-brand">
+
+        <span class="gate-brand-mark" aria-hidden="true">
+
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+
+        </span>
+
+        <div>
+
+          <span class="gate-brand-name">解憂樹洞</span>
+
+          <span class="gate-brand-en">MIND FOREST</span>
+
+        </div>
+
+      </div>
+
+
+
+      <span class="gate-eyebrow">For students · 私密情緒梳理</span>
+
+      <h1>把念頭，拆成可以呼吸的句子。</h1>
+
+      <p class="gate-lead">四個 CBT 步驟，先看清事實，再找回一點空間。匿名、可隨時停下來。</p>
+
+
+
+      <div class="gate-steps" aria-label="使用流程">
+
+        <div class="gate-step"><span class="gi"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span><div><b>寫下一句</b><span>原樣放進來</span></div></div>
+
+        <div class="gate-step"><span class="gi"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 7 17 3 13 7"></path><path d="M17 3v10"></path><path d="m3 17 4 4 4-4"></path><path d="M7 21V11"></path></svg></span><div><b>慢慢拆解</b><span>看事實、換角度</span></div></div>
+
+        <div class="gate-step"><span class="gi"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg></span><div><b>收藏或授權</b><span>你決定誰能看</span></div></div>
+
+      </div>
+
+
+
+      <div class="gate-trust" aria-label="私密設計">
+
+        <span>匿名可用</span>
+
+        <span>分享可撤回</span>
+
+        <span>不做診斷</span>
+
+      </div>
+
+
+
+      <div class="gate-intro-foot">
+
+        <button type="button" class="icon-btn" data-act="open-arch" title="AI 引擎與私密設計">
+
+          <span class="dot warn" id="gate-engine-dot"></span>
+
+          <span class="mono" id="gate-engine-label">Firebase 未載入</span>
+
+        </button>
+
+        <span class="gate-intro-sep" aria-hidden="true"></span>
+
+        <span class="xs muted">你的卡片預設只屬於你</span>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="gate-access">
+
+      <div class="gate-access-head">
+
+        <div>
+
+          <span class="kicker">Start here</span>
+
+          <h2>先照顧此刻的自己</h2>
+
+        </div>
+
+        <span class="gate-access-badge">私密</span>
+
+      </div>
+
+      <p class="gate-access-sub">不用真名。系統只會配發一個樹洞代號。</p>
+
+
+
+      <div class="gate-form">
+
+        <div class="role-line" role="tablist">
+
+          <button type="button" class="role-tab on" id="gate-tab-student" role="tab" aria-selected="true" aria-controls="gate-pane-student" data-act="gate-role" data-role="student">我是學生</button>
+
+          <button type="button" class="role-tab" id="gate-tab-counselor" role="tab" aria-selected="false" aria-controls="gate-pane-counselor" data-act="gate-role" data-role="counselor">輔導員入口</button>
+
+        </div>
+
+
+
+        <!-- 學生：匿名優先 -->
+
+        <div id="gate-pane-student">
+
+          <button type="button" class="gate-cta" data-act="anon-enter" data-auth-action="" aria-busy="false">
+
+            <span>以匿名旅人身分直接進入</span>
+
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+
+          </button>
+
+          <p class="gate-note">系統會配發一個樹洞代號。要跨裝置找回卡片，再綁郵箱。</p>
+
+
+
+          <div class="gate-links">
+
+            <button type="button" class="link-btn" data-act="toggle-email" id="email-toggle" aria-expanded="false" aria-controls="stu-email-panel">想跨裝置保存？</button>
+
+          </div>
+
+
+
+          <div id="stu-email-panel" class="gate-adv hidden">
+
+            <form data-form="stu-email" class="col" style="gap:14px">
+
+              <div class="row between">
+
+                <span class="kicker">郵箱登入</span>
+
+                <div class="row" style="gap:10px">
+
+                  <button type="button" class="btn-link" data-act="reset-password">忘記密碼</button>
+
+                  <button type="button" class="btn-link" data-act="toggle-stu-reg" id="stu-reg-toggle">註冊新帳號</button>
+
+                </div>
+
+              </div>
+
+              <input class="input" id="gate-stu-email" type="email" autocomplete="email" placeholder="traveler@example.com" aria-label="電子郵箱">
+
+              <input class="input" id="gate-stu-pwd" type="password" autocomplete="current-password" placeholder="密碼（至少 6 位）" aria-label="密碼">
+
+              <button type="submit" class="btn btn-quiet btn-block" id="stu-email-submit" data-auth-action="" aria-busy="false">登入學生端</button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 輔導員 -->
+
+        <div id="gate-pane-counselor" class="hidden">
+
+          <p class="gate-counselor-note">僅限學校輔導員使用。看板只會顯示學生主動授權的信件，不會看到任何私密紀錄。</p>
+
+          <form data-form="cns" class="col" style="gap:14px">
+
+            <div class="row between">
+
+              <span class="kicker" id="cns-auth-title">輔導員登入</span>
+
+              <span class="mono xs muted">帳號由管理員開通</span>
+
+            </div>
+
+            <input class="input" id="gate-cns-email" type="email" autocomplete="username" placeholder="counselor@example.org" aria-label="輔導員郵箱">
+
+            <input class="input" id="gate-cns-pwd" type="password" autocomplete="current-password" placeholder="登入密碼" aria-label="登入密碼">
+
+            <button type="submit" class="btn btn-dark btn-block" id="cns-submit" data-auth-action="" aria-busy="false">驗證並進入共感看板</button>
+
+            <p class="xs muted" style="line-height:1.8">帳號由學校管理員建立；若尚未開通，請聯絡管理員。</p>
+
+          </form>
+
+        </div>
+
+
+
+        <div id="gate-status" class="gate-status hidden" role="status" aria-live="polite"></div>
+
+      </div>
+
+
+
+      <p class="gate-fine">登入由 Firebase 安全處理，只用來保存你的卡片。<button type="button" class="btn-inline" data-act="open-arch">了解資料如何保存</button></p>
+
+    </div>
+
+  </div>
+
+
+
+  <footer class="gate-foot">
+
+    <p>本工具不構成醫療診斷或治療；如有需要，請尋求專業協助。</p>
+
+    <p class="gate-crisis">需要立即協助？<button type="button" class="btn-inline" data-act="open-support">查看支援熱線</button></p>
+
+  </footer>
+
+</section>
+
+
+
+<!-- =========================================================================
+
+     SECTION: view-app · 主應用外殼
+
+     ========================================================================= -->
+
+<div id="view-app" class="hidden">
+
+  <!-- 桌面工作台側欄；手機隱藏 -->
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="工作台導覽">
+
+    <div class="rail-brand">
+
+      <span class="rail-mark">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+
+      </span>
+
+      <span class="rail-brand-copy"><b>解憂樹洞</b><span>MIND FOREST</span></span>
+
+    </div>
+
+
+
+    <div class="rail-identity">
+
+      <span class="rail-kicker">PRIVATE SPACE</span>
+
+      <p class="rail-user" id="rail-user-name">林間旅人</p>
+
+      <span class="rail-user-role" id="rail-user-role">學生 · 私密樹洞</span>
+
+    </div>
+
+
+
+    <button type="button" class="rail-create" data-act="stu-tab" data-tab="room">
+
+      <span class="rail-create-plus">+</span>
+
+      <span>回到樹洞</span>
+
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+
+    </button>
+
+
+
+    <div class="rail-nav-group">
+
+      <span class="rail-kicker">WORKSPACE</span>
+
+      <button type="button" class="rail-link on" data-act="stu-tab" data-tab="room" data-rail-tab="room">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" x2="2" y1="8" y2="22"></line></svg>
+
+        <span>解憂樹洞</span>
+
+      </button>
+
+      <button type="button" class="rail-link" data-act="stu-tab" data-tab="cards" data-rail-tab="cards">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2"></rect><path d="M3 10h18"></path></svg>
+
+        <span>我的卡片冊</span>
+
+        <span class="rail-count" id="rail-card-count">0</span>
+
+      </button>
+
+      <button type="button" class="rail-link" data-act="stu-tab" data-tab="rest" data-rail-tab="rest">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+
+        <span>林間小憩</span>
+
+      </button>
+
+    </div>
+
+
+
+    <div class="rail-stats">
+
+      <div><b id="rail-shared-count">0</b><span>已授權</span></div>
+
+      <div><b id="rail-reply-count">0</b><span>待讀回信</span></div>
+
+    </div>
+
+
+
+    <div class="rail-privacy">
+
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+
+      <p>只有你授權的卡片，輔導員才看得到。</p>
+
+    </div>
+
+
+
+    <div class="rail-foot">
+
+      <button type="button" data-act="open-support">支援熱線</button>
+
+      <span>·</span>
+
+      <button type="button" data-act="open-arch">隱私與引擎</button>
+
+    </div>
+
+  </aside>
+
+
+
+  <div class="app-content">
+
+  <header class="app-header">
+
+    <div class="bar wrap-s" id="header-bar">
+
+      <div class="row" style="min-width:0">
+
+        <div class="brand">
+
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+
+          <span>解憂樹洞</span>
+
+        </div>
+
+        <span class="vline"></span>
+
+        <div class="header-id">
+
+          <span class="user-tag" id="header-user"></span>
+
+          <span class="header-context" id="header-context">學生 · 私密樹洞</span>
+
+        </div>
+
+      </div>
+
+      <div class="head-actions">
+
+        <button type="button" class="icon-btn" data-act="open-support" title="即時支援熱線">
+
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+
+          <span>支援</span>
+
+        </button>
+
+        <button type="button" class="icon-btn" data-act="open-arch" title="引擎與架構">
+
+          <span class="dot warn" id="header-engine-dot"></span>
+
+          <span class="mono">AI</span>
+
+        </button>
+
+        <button type="button" class="icon-btn" data-act="logout" title="登出並切換身分" aria-label="登出並切換身分">
+
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- SECTION: nav（手機固定底部；桌面置於 header 下方） -->
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="主要導覽">
+
+    <div class="grid">
+
+      <button type="button" class="nav-btn on" id="nav-room" data-act="stu-tab" data-tab="room" aria-current="page">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" x2="2" y1="8" y2="22"></line></svg>
+
+        <span>解憂樹洞</span>
+
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-cards" data-act="stu-tab" data-tab="cards">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2"></rect><path d="M3 10h18"></path></svg>
+
+        <span>我的卡片冊</span>
+
+        <span class="hidden nav-badge" id="reply-badge"></span>
+
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-rest" data-act="stu-tab" data-tab="rest">
+
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+
+        <span>林間小憩</span>
+
+      </button>
+
+    </div>
+
+  </nav>
+
+
+
+  <main>
+
+    <!-- SECTION: view-student -->
+
+    <section id="view-student" class="hidden wrap-s">
+
+      <div id="ai-fallback-banner" class="fallback-banner hidden" role="status" aria-live="polite"></div>
+
+      <div id="student-pin-banner"></div>
+
+
+
+      <!-- 子頁：解憂樹洞 -->
+
+      <div id="pane-room">
+
+        <!-- 階段 1：書寫入口 -->
+
+        <div id="stage-entry">
+
+          <header>
+
+            <div class="row between">
+
+              <span class="kicker">Journal / 01</span>
+
+              <span class="xs muted row" style="gap:5px">
+
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+
+                預設私密 · 只屬於你
+
+              </span>
+
+            </div>
+
+            <h2 class="room-title">此刻，哪個念頭最佔據你？</h2>
+
+            <p class="room-sub">先照原樣寫下來，不用整理。一次拆一個念頭就夠。</p>
+
+            <div class="entry-meta">
+
+              <span class="meta-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>3–5 分鐘</span>
+
+              <span class="meta-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>可以隨時停</span>
+
+              <span class="meta-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="14" height="10" x="5" y="11" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>私密</span>
+
+            </div>
+
+            <div class="entry-path" aria-label="拆解流程">
+
+              <span class="on"><i class="ep-ic"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></i><b>01</b> 寫下</span><i></i>
+
+              <span><i class="ep-ic"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg></i><b>02</b> 事實</span><i></i>
+
+              <span><i class="ep-ic"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 7 17 3 13 7"></path><path d="M17 3v10"></path><path d="m3 17 4 4 4-4"></path><path d="M7 21V11"></path></svg></i><b>03</b> 轉個角度</span><i></i>
+
+              <span><i class="ep-ic"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path></svg></i><b>04</b> 小行動</span>
+
+            </div>
+
+          </header>
+
+
+
+          <div class="room-section entry-ruler">
+
+            <div class="ruler-head">
+
+              <span class="room-label with-icon" style="margin:0"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>現在有多緊？</span>
+
+              <div class="ruler-val">
+
+                <span class="serif md medium sub" id="pre-word">緊繃</span>
+
+                <span class="ruler-num" id="pre-num">5</span>
+
+                <span class="mono xs muted">/ 10</span>
+
+              </div>
+
+            </div>
+
+            <div class="ruler-wrap">
+
+              <div class="ruler-ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i></div>
+
+              <input type="range" class="ruler" id="pre-slider" min="1" max="10" value="5" aria-label="拆解前情緒張力">
+
+            </div>
+
+            <div class="ruler-legend"><span>01 平靜</span><span>05 緊繃</span><span>10 過載</span></div>
+
+          </div>
+
+
+
+          <div class="room-section entry-category">
+
+            <span class="room-label with-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>哪一類最接近？</span>
+
+            <div class="cat-line" id="cat-line"></div>
+
+          </div>
+
+
+
+          <div class="room-section entry-journal">
+
+            <div class="journal">
+
+              <div class="journal-head">
+
+                <span class="sm sub row" style="gap:6px">
+
+                  <svg width="14" height="14" fill="none" stroke="#33513F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" x2="2" y1="8" y2="22"></line><line x1="17.5" x2="9" y1="15" y2="15"></line></svg>
+
+                  寫下那句原話
+
+                </span>
+
+                <div class="row" style="gap:10px">
+
+                  <span class="mono xs muted" id="draft-status">自動暫存</span>
+
+                  <span class="mono xs muted" id="entry-date">2026.11.28</span>
+
+                </div>
+
+              </div>
+
+              <textarea class="textarea" id="thought-input" rows="4" aria-label="寫下此刻困擾你的念頭" placeholder="例如：這次考砸了，我肯定考不上……"></textarea>
+
+            </div>
+
+            <div style="margin-top:12px">
+
+              <span class="xs muted" style="display:block;margin-bottom:4px">不知道怎麼開始？點一句接近的：</span>
+
+              <div id="demo-thoughts"></div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="room-section entry-submit col" style="gap:10px">
+
+            <button type="button" class="btn btn-primary btn-block" data-act="start-cbt">
+
+              <span>開始拆解</span>
+
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+
+            </button>
+
+            <p class="entry-hint"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>AI 只依步驟引導，不閒聊、不診斷。</p>
+
+            <div class="center">
+
+              <button type="button" class="hidden safety-link" id="safety-demo-link" data-act="safety-demo">評審演示：測試安全紅線危機關懷攔截</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 階段 2：CBT 對談筆記本 -->
+
+        <div id="stage-chat" class="hidden">
+
+          <div class="chat-grid">
+
+          <div class="chat-main">
+
+          <div class="chat-meta">
+
+            <div class="row sm" style="gap:8px">
+
+              <span class="chat-cat-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span>
+
+              <span class="serif medium" id="chat-cat">說不清</span>
+
+              <span class="mono xs clay-t row" style="gap:5px"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 8h16"></path><circle cx="9" cy="8" r="2"></circle><path d="M4 16h16"></path><circle cx="15" cy="16" r="2"></circle></svg><span id="chat-tension">5 / 10</span></span>
+
+              <span class="hidden resume-pill" id="resume-note">已接續上次進度</span>
+
+            </div>
+
+            <button type="button" class="btn-link" data-act="pause">先停一下</button>
+
+          </div>
+
+          <div class="step-line" id="step-line" role="list" aria-label="拆解進度"></div>
+
+
+
+          <div class="msg-flow" id="msg-flow"></div>
+
+          <div class="sr" id="chat-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+
+          <div id="chat-input-panel">
+
+            <div class="quick-row" id="quick-area" style="margin-top:18px"></div>
+
+            <form class="composer" data-form="chat">
+
+              <textarea id="chat-input" rows="2" aria-label="回應 AI 的引導" placeholder="寫下你的回應……"></textarea>
+
+              <button type="submit" class="send-btn" id="chat-send" aria-label="送出回應">
+
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+
+              </button>
+
+            </form>
+
+          </div>
+
+          </div><!-- /chat-main -->
+
+
+
+          </div><!-- /chat-grid -->
+
+
+
+          <div id="wrapup-panel" class="hidden" style="margin-top:26px">
+
+            <div class="hair-t" style="padding-top:22px">
+
+              <div class="ruler-head">
+
+                <span class="room-label with-icon" style="margin:0"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>現在有多緊？</span>
+
+                <div class="ruler-val">
+
+                  <span class="serif md medium sub" id="post-word">緊繃</span>
+
+                  <span class="ruler-num" id="post-num">5</span>
+
+                  <span class="mono xs muted">/ 10</span>
+
+                </div>
+
+              </div>
+
+              <div class="ruler-wrap">
+
+                <div class="ruler-ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i></div>
+
+                <input type="range" class="ruler" id="post-slider" min="1" max="10" value="5" aria-label="拆解後情緒張力">
+
+              </div>
+
+              <div class="row between sm" style="margin-top:8px">
+
+                <span class="muted">改變</span>
+
+                <span class="delta-line sub" id="delta-text">5 → 5（維持平穩）</span>
+
+              </div>
+
+            </div>
+
+
+
+            <div style="margin-top:26px">
+
+              <span class="room-label with-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>選一件 5 分鐘內做得到的事</span>
+
+              <div id="micro-chips"></div>
+
+              <input class="input" id="custom-action" type="text" aria-label="自訂五分鐘微行動" placeholder="或寫下自己的小行動……" style="margin-top:10px">
+
+            </div>
+
+
+
+            <button type="button" class="btn btn-primary btn-block" data-act="make-card" style="margin-top:24px">
+
+              <span>收藏這張卡</span>
+
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 階段 3：思維重構卡 -->
+
+        <div id="stage-card" class="hidden">
+
+          <div class="row between" style="margin-bottom:18px">
+
+            <span class="kicker">Postcard / 03</span>
+
+            <span class="mono xs sub row" style="gap:6px" id="card-privacy-pill"><span class="ui-ic" style="display:inline-flex;width:12px;height:12px;flex-shrink:0"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><span>私密保存</span></span>
+
+          </div>
+
+          <div id="postcard-mount"></div>
+
+          <div class="col" style="gap:10px;margin-top:20px">
+
+            <div class="action-row">
+
+              <button type="button" class="btn btn-quiet" data-act="save-card">
+
+                <svg width="15" height="15" fill="none" stroke="#33513F" stroke-width="1.5" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+
+                <span>更新</span>
+
+              </button>
+
+              <button type="button" class="btn btn-quiet" data-act="export-current">
+
+                <svg width="15" height="15" fill="none" stroke="#4E574E" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+
+                <span>存成圖片</span>
+
+              </button>
+
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" data-act="share-current">
+
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+
+              <span>授權給輔導員</span>
+
+            </button>
+
+            <button type="button" class="btn-link" data-act="reset-entry" style="align-self:center">再寫一個念頭</button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 子頁：我的卡片冊（時間軸） -->
+
+      <div id="pane-cards" class="hidden">
+
+        <header class="archive-head">
+
+          <div>
+
+            <span class="kicker">Archive</span>
+
+            <h2 class="room-title" style="font-size:24px;margin-top:6px">我的卡片冊</h2>
+
+            <p class="archive-sub">預設私密。只有你授權的卡片，輔導員才看得到。</p>
+
+          </div>
+
+          <span class="mono sm sub" id="card-count">0 張</span>
+
+        </header>
+
+        <div class="filter-line" id="card-filters"></div>
+
+        <div class="timeline" id="cards-list"></div>
+
+      </div>
+
+
+
+      <!-- 子頁：林間小憩 -->
+
+      <div id="pane-rest" class="hidden">
+
+        <header class="hair-b" style="padding-bottom:16px">
+
+          <span class="kicker">Rest / 林間小憩</span>
+
+          <h2 class="room-title" style="font-size:24px;margin-top:6px">先讓呼吸慢下來</h2>
+
+          <p class="room-sub">按下開始，跟著圓圈呼吸一分鐘。不用輸入任何東西。</p>
+
+        </header>
+
+        <div class="center col" style="gap:18px;align-items:center;padding:36px 0 28px">
+
+          <div class="breath-circle breath-preview" style="width:120px;height:120px" aria-hidden="true"></div>
+
+          <p class="serif md pine-t">吸氣 4 秒 · 停 2 秒 · 呼氣 6 秒</p>
+
+          <button type="button" class="btn btn-primary" data-act="breath-start">開始一分鐘呼吸儀式</button>
+
+        </div>
+
+        <div class="hair-t rest-hotline" style="padding-top:18px">
+
+          <span class="sm medium">即時支援 · 隨時都在</span>
+
+          <div id="rest-hotlines"></div>
+
+        </div>
+
+        <p class="foot-note" style="margin-top:22px">本工具不構成醫療診斷或治療；如有需要，請尋求專業協助。</p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- SECTION: view-counselor -->
+
+    <section id="view-counselor" class="hidden wrap-c">
+
+      <div class="desk-head">
+
+        <div>
+
+          <span class="kicker">Empathy Desk / Counselor</span>
+
+          <h2 class="room-title" style="font-size:24px;margin-top:6px">輕量化共感看板</h2>
+
+        </div>
+
+        <p class="sm sub" style="max-width:340px;line-height:1.85">僅顯示學生透過「雙開關」主動授權寄出的明信片；無後台監控權限，學生可隨時撤回。</p>
+
+      </div>
+
+
+
+      <div class="stat-band">
+
+        <div class="stat"><div class="k">待回信件</div><div class="n clay-t" id="stat-pending">0</div></div>
+
+        <div class="stat"><div class="k">匿名代號</div><div class="n" id="stat-ids">0</div></div>
+
+        <div class="stat"><div class="k">平均張力緩解</div><div class="n pine-t" id="stat-relief">-0.0</div></div>
+
+      </div>
+
+      <p class="mono xs muted right" style="margin-top:8px">* 以上數據僅基於學生主動授權分享之紀錄統計</p>
+
+
+
+      <div class="desk-grid">
+
+        <div id="c-list-col">
+
+          <div class="ctabs" id="c-tabs"></div>
+
+          <div class="row wrap" style="gap:6px;margin-top:12px" id="c-travelers"></div>
+
+          <div class="letter-list" id="c-letters"></div>
+
+        </div>
+
+        <div id="c-detail-col">
+
+          <div class="detail-pane" id="c-detail"></div>
+
+        </div>
+
+      </div>
+
+
+
+      <footer class="hair-t" style="margin-top:34px;padding-top:20px">
+
+        <p class="foot-note">本工具僅供情緒梳理與思維練習參考，不構成醫療診斷或治療；如有需要請尋求專業人士協助。</p>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  </div><!-- /app-content -->
+
+
+
+</div>
+
+
+
+<canvas id="export-canvas" class="hidden"></canvas>
+
+
+
+<script src="/assets/vendor/firebase-app-compat.js"></script><script src="/assets/vendor/firebase-auth-compat.js"></script><script src="/assets/firebase-config.js"></script><script src="/assets/app.js?v=6.0"></script></body></html>

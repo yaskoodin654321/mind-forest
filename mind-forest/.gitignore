@@ -1,0 +1,23 @@
+# 金鑰與執行期資料，一律不入庫
+.env
+**/.env
+!**/.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+# Firebase / Render 秘密，一律不入庫
+secrets/
+firebase-service-account*.json
+*-service-account.json
+.env.*
+!.env.example
+.render/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

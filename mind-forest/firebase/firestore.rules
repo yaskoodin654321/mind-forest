@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function uid() {
+      return request.auth.uid;
+    }
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(uid())).data;
+    }
+    function isCounselor() {
+      return signedIn() && userDoc().role == 'counselor';
+    }
+
+    // 使用者資料：只能讀自己；角色只能由管理員在 Console 改，前端不能自我升級。
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'student';
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && (request.resource.data.role == resource.data.role
+            || (resource.data.role == null && request.resource.data.role == 'student'));
+      allow delete: if false;
+    }
+
+    // 卡片：學生自己的私有紀錄。
+    match /cards/{cardId} {
+      allow read: if signedIn() && resource.data.ownerUid == uid();
+      allow create: if signedIn() && request.resource.data.ownerUid == uid();
+      allow update: if signedIn()
+        && resource.data.ownerUid == uid()
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if signedIn() && resource.data.ownerUid == uid();
+    }
+
+    // 授權信件：學生可讀寫自己的；輔導員可讀全部，但只能改 reply。
+    match /shares/{shareId} {
+      allow get: if signedIn()
+        && (resource.data.ownerUid == uid() || isCounselor());
+      allow list: if signedIn() && isCounselor();
+      allow list: if signedIn() && resource.data.ownerUid == uid();
+      allow create: if signedIn() && request.resource.data.ownerUid == uid();
+      allow update: if signedIn() && (
+        (resource.data.ownerUid == uid()
+          && request.resource.data.ownerUid == resource.data.ownerUid)
+        ||
+        (isCounselor()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply']))
+      );
+      allow delete: if signedIn() && resource.data.ownerUid == uid();
+    }
+
+    // AI 引導階段：私有、短暫。
+    match /cbtSessions/{sessionId} {
+      allow read: if signedIn() && resource.data.ownerUid == uid();
+      allow create: if signedIn() && request.resource.data.ownerUid == uid();
+      allow update: if signedIn()
+        && resource.data.ownerUid == uid()
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if signedIn() && resource.data.ownerUid == uid();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+a2wsgi>=1.10
+# Firebase Auth 驗證與 Firestore REST 全部用 Python 標準庫（urllib / json / hashlib），
+# 不需要 google-auth、PyJWT 或 gRPC，PythonAnywhere 免費帳號也能用。

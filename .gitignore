@@ -1,0 +1,25 @@
+# 金鑰與執行期資料，一律不入庫
+.env
+**/.env
+!**/.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.tmp/
+.chrome-test/
+.chrome-dom.html
+
+# 編輯器 / 系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

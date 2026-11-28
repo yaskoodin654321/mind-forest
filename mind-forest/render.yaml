@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: mind-forest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: AI_PROVIDER
+        value: huawei-maas
+      - key: MAAS_API_BASE
+        value: https://api-ap-southeast-1.modelarts-maas.com/v2
+      - key: MAAS_MODEL
+        value: deepseek-v4.1-flash-1017
+      - key: MAAS_API_KEY
+        sync: false
+      - key: AI_FALLBACK
+        value: "1"
+      - key: FIREBASE_PROJECT_ID
+        value: mind-forest-7f52f
+      - key: FIREBASE_WEB_API_KEY
+        value: AIzaSyAoZDgLExtsd_yjK1qPoYgJs76KcP7VWUA
+      - key: AUTH_MODE
+        value: firebase
+      - key: FIREBASE_STRICT
+        value: "1"
+      # Render 免費方案的檔案系統是暫存的；SQLite 只適合 demo，正式資料要接 Firestore
+      - key: DB_PATH
+        value: /tmp/mindforest.db
+      - key: SEED_DEMO
+        value: "0"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: LLM_TIMEOUT
+        value: "60"
+      - key: TOKEN_TTL
+        value: "604800"
